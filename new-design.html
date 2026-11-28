@@ -82,7 +82,7 @@ function render(lang){
  document.getElementById('subtitle').textContent=lang==='uz'?'Севимли япон брендлари ва сифатли маҳсулотлар бир жойда.':'Любимые японские бренды и качественные товары в одном месте.';
  document.getElementById('brandTitle').textContent=lang==='uz'?'⭐ Машҳур брендлар':'⭐ Популярные бренды';
  document.getElementById('catTitle').textContent=lang==='uz'?'🛍 Маҳсулот категориялари':'🛍 Категории товаров';
- document.getElementById('categories').innerHTML=items.map((x,i)=>`<div class="category">${i===0?'<img src="9982848F-1800-4F4E-B962-0D2B02B2F94A.png" style="width:130px;height:65px;object-fit:contain;margin:8px auto;">':i===1?'<img src="IMG_8948.webp" style="width:130px;height:65px;object-fit:contain;margin:8px auto;">':`<div class="emoji">${x[0]}</div>`}<p>${lang==='uz'?x[1]:x[2]}</p></div>`).join('');
+ document.getElementById('categories').innerHTML=items.map((x,i)=>`<div class="category">${i===0?'<img src="9982848F-1800-4F4E-B962-0D2B02B2F94A.png" style="width:130px;height:65px;object-fit:contain;margin:8px auto;">':i===1?'<img src="IMG_8948.webp" style="width:130px;height:65px;object-fit:contain;margin:8px auto;">':i===2?'<img src="IMG_8962.webp" style="width:130px;height:65px;object-fit:contain;margin:8px auto;">':`<div class="emoji">${x[0]}</div>`}<p>${lang==='uz'?x[1]:x[2]}</p></div>`).join('');
 }
 function setLang(lang){render(lang)}
 render('uz');
