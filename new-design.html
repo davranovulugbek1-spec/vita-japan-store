@@ -1,1 +1,86 @@
 
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vita Japan — Japan Online Store</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff8fb;color:#332832;font-family:Arial,sans-serif}
+header{background:white;padding:18px 16px;position:sticky;top:0;z-index:5;box-shadow:0 2px 12px #e8dce2}
+.top{display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:27px;font-weight:800;color:#c52c75}
+.lang button{border:0;background:#fff0f6;padding:8px 12px;border-radius:18px;color:#a32661}
+.hero{margin:16px;padding:25px 18px;border-radius:22px;background:linear-gradient(135deg,#ffe2ef,#fff5f9);text-align:center}
+.hero h1{color:#b92d70;font-size:28px;margin:5px}
+.hero p{color:#765568;line-height:1.5}
+h2{font-size:21px;margin:24px 16px 13px}
+.brands{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding:0 15px}
+.brand{background:white;border:1px solid #f1dce6;border-radius:15px;padding:20px 8px;text-align:center;font-weight:800;font-size:18px;color:#342a32;box-shadow:0 3px 10px #f3e7ed}
+.brand small{display:block;font-size:10px;color:#a77b91;font-weight:400;margin-top:5px}
+.categories{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:0 15px 25px}
+.category{background:white;border-radius:16px;padding:17px 10px;text-align:center;border:1px solid #f2dce7}
+.category .emoji{font-size:30px}
+.category p{margin:8px 0 0;font-weight:600;font-size:14px}
+footer{text-align:center;padding:25px;background:#fff0f6;color:#895a73;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+ <div class="top">
+  <div class="logo">🌸 Vita Japan</div>
+  <div class="lang">
+   <button onclick="setLang('uz')">UZ</button>
+   <button onclick="setLang('ru')">RU</button>
+  </div>
+ </div>
+</header>
+<section class="hero">
+ <h1 id="welcome">Япониядан — сизга!</h1>
+ <p id="subtitle">Севимли япон брендлари ва сифатли маҳсулотлар бир жойда.</p>
+</section>
+<h2 id="brandTitle">⭐ Машҳур брендлар</h2>
+<section class="brands">
+ <div class="brand">UNIQLO<small>JAPAN FASHION</small></div>
+ <div class="brand">GU<small>JAPAN FASHION</small></div>
+ <div class="brand">GAP<small>CASUAL STYLE</small></div>
+ <div class="brand">ONITSUKA TIGER<small>SPORT & STYLE</small></div>
+ <div class="brand">ON CLOUD<small>RUNNING SHOES</small></div>
+</section>
+<h2 id="catTitle">🛍 Маҳсулот категориялари</h2>
+<section class="categories" id="categories"></section>
+<footer>
+ <b>Vita Japan</b><br>
+ Япониядан Ўзбекистонга ❤️<br>
+ <a href="https://t.me/VitaJapann">Telegram каналимиз</a>
+</footer>
+<script>
+const items=[
+ ["👕","UNIQLO кийимлари","Одежда UNIQLO"],
+ ["👚","GU кийимлари","Одежда GU"],
+ ["👔","GAP кийимлари","Одежда GAP"],
+ ["👟","ONITSUKA TIGER","ONITSUKA TIGER"],
+ ["👟","ON CLOUD пойабзаллари","Обувь ON CLOUD"],
+ ["☀️","Қуёшдан ҳимоя","Защита от солнца"],
+ ["🌿","Озиш маҳсулотлари","Товары для контроля веса"],
+ ["💆","Соч парвариши","Уход за волосами"],
+ ["🧴","Дезодорант","Дезодоранты"],
+ ["💊","Витаминлар ва коллаген","Витамины и коллаген"],
+ ["💄","Косметика","Косметика"],
+ ["🌸","Парфюмерия","Парфюмерия"],
+ ["⌚","Қўл соатлари","Наручные часы"]
+];
+function render(lang){
+ document.getElementById('welcome').textContent=lang==='uz'?'Япониядан — сизга!':'Из Японии — для вас!';
+ document.getElementById('subtitle').textContent=lang==='uz'?'Севимли япон брендлари ва сифатли маҳсулотлар бир жойда.':'Любимые японские бренды и качественные товары в одном месте.';
+ document.getElementById('brandTitle').textContent=lang==='uz'?'⭐ Машҳур брендлар':'⭐ Популярные бренды';
+ document.getElementById('catTitle').textContent=lang==='uz'?'🛍 Маҳсулот категориялари':'🛍 Категории товаров';
+ document.getElementById('categories').innerHTML=items.map(x=>`<div class="category"><div class="emoji">${x[0]}</div><p>${lang==='uz'?x[1]:x[2]}</p></div>`).join('');
+}
+function setLang(lang){render(lang)}
+render('uz');
+</script>
+</body>
+</html>
+
