@@ -46,7 +46,10 @@ footer{text-align:center;padding:25px;background:#fff0f6;color:#895a73;font-size
   <img src="9982848F-1800-4F4E-B962-0D2B02B2F94A.png" alt="UNIQLO" style="width:130px;height:auto;display:block;margin:0 auto 8px;">
   <small>JAPAN FASHION</small>
 </div>
- <div class="brand">GU<small>JAPAN FASHION</small></div>
+<div class="brand">
+  <img src="IMG_8948.webp" alt="GU" style="width:130px;height:65px;object-fit:contain;margin:8px auto;">
+  <small>JAPAN FASHION</small>
+</div>
  <div class="brand">GAP<small>CASUAL STYLE</small></div>
  <div class="brand">ONITSUKA TIGER<small>SPORT & STYLE</small></div>
  <div class="brand">ON CLOUD<small>RUNNING SHOES</small></div>
@@ -61,7 +64,7 @@ footer{text-align:center;padding:25px;background:#fff0f6;color:#895a73;font-size
 <script>
 const items=[
  ["👕","UNIQLO кийимлари","Одежда UNIQLO"],
- ["👚","GU кийимлари","Одежда GU"],
+ ["<img src='IMG_8948.webp' style='width:65px;height:45px;object-fit:contain;'>", "GU кийимлари", "Одежда GU"],
  ["👔","GAP кийимлари","Одежда GAP"],
  ["👟","ONITSUKA TIGER","ONITSUKA TIGER"],
  ["👟","ON CLOUD пойабзаллари","Обувь ON CLOUD"],
@@ -79,7 +82,7 @@ function render(lang){
  document.getElementById('subtitle').textContent=lang==='uz'?'Севимли япон брендлари ва сифатли маҳсулотлар бир жойда.':'Любимые японские бренды и качественные товары в одном месте.';
  document.getElementById('brandTitle').textContent=lang==='uz'?'⭐ Машҳур брендлар':'⭐ Популярные бренды';
  document.getElementById('catTitle').textContent=lang==='uz'?'🛍 Маҳсулот категориялари':'🛍 Категории товаров';
- document.getElementById('categories').innerHTML=items.map((x,i)=>`<div class="category">${i===0?'<img src="9982848F-1800-4F4E-B962-0D2B02B2F94A.png" alt="UNIQLO" style="width:130px;height:65px;object-fit:contain;margin:8px auto;">':`<div class="emoji">${x[0]}</div>`}<p>${lang==='uz'?x[1]:x[2]}</p></div>`).join('');
+ document.getElementById('categories').innerHTML=items.map((x,i)=>`<div class="category">${i===0?'<img src="9982848F-1800-4F4E-B962-0D2B02B2F94A.png" style="width:130px;height:65px;object-fit:contain;margin:8px auto;">':i===1?'<img src="IMG_8948.webp" style="width:130px;height:65px;object-fit:contain;margin:8px auto;">':`<div class="emoji">${x[0]}</div>`}<p>${lang==='uz'?x[1]:x[2]}</p></div>`).join('');
 }
 function setLang(lang){render(lang)}
 render('uz');
