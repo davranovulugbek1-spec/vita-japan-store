@@ -93,7 +93,18 @@ const items=[
  ["<img src='perfume.png.PNG' style='width:150px;height:95px;object-fit:contain;'>","Парфюмерия","Парфюмерия"],
  ["<img src='watches.png.PNG' style='width:150px;height:95px;object-fit:contain;'>","Қўл соатлари","Наручные часы"],
 ];
-function render(lang){
+function openCategory(index){
+ if(index===9){
+  document.getElementById('categories').innerHTML=`
+   <h2>💊 Vitaminlar va kollagen</h2>
+   <div class="category">🍬 DHA vitaminlari</div>
+   <div class="category">🥤 Kollagen ichimliklari</div>
+   <div class="category">💊 Yapon vitaminlari</div>
+   <div class="category">✨ Kollagen kukunlari</div>
+   <button onclick="render('uz')">⬅ Orqaga</button>
+  `;
+ }
+}
  document.getElementById('welcome').textContent=lang==='uz'?'Япониядан — сизга!':'Из Японии — для вас!';
  document.getElementById('subtitle').textContent=lang==='uz'?'Севимли япон брендлари ва сифатли маҳсулотлар бир жойда.':'Любимые японские бренды и качественные товары в одном месте.';
  document.getElementById('brandTitle').textContent=lang==='uz'?'⭐ Машҳур брендлар':'⭐ Популярные бренды';
