@@ -3,30 +3,194 @@
 <html lang="uz">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vita Japan — Japan Online Store</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vita Japan - Japan Online Store</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#fff8fb;color:#332832;font-family:Arial,sans-serif}
-header{background:white;padding:18px 16px;position:sticky;top:0;z-index:5;box-shadow:0 2px 12px #e8dce2}
-.top{display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:27px;font-weight:800;color:#c52c75}
-.lang button{border:0;background:#fff0f6;padding:8px 12px;border-radius:18px;color:#a32661}
-.hero{margin:16px;padding:25px 18px;border-radius:22px;background:linear-gradient(135deg,#ffe2ef,#fff5f9);text-align:center}
-.hero h1{color:#b92d70;font-size:28px;margin:5px}
-.hero p{color:#765568;line-height:1.5}
-h2{font-size:21px;margin:24px 16px 13px}
-.brands{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding:0 15px}
-.brand{background:white;border:1px solid #f1dce6;border-radius:15px;padding:20px 8px;text-align:center;font-weight:800;font-size:18px;color:#342a32;box-shadow:0 3px 10px #f3e7ed}
-.brand small{display:block;font-size:10px;color:#a77b91;font-weight:400;margin-top:5px}
-.categories{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:0 15px 25px}
-.category{background:white;border-radius:16px;padding:17px 10px;text-align:center;border:1px solid #f2dce7}
-.category .emoji{font-size:30px}
-.category p{margin:8px 0 0;font-weight:600;font-size:14px}
-footer{text-align:center;padding:25px;background:#fff0f6;color:#895a73;font-size:13px}
+
+body{
+ margin:0;
+ background:#fff8fb;
+ color:#352b35;
+ font-family:Arial,sans-serif;
+}
+
+header{
+ background:white;
+ padding:18px 16px;
+ box-shadow:0 3px 15px #e9dce4;
+}
+
+.top{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+}
+
+.logo{
+ font-size:27px;
+ font-weight:800;
+ color:#c52d78;
+}
+
+.lang button{
+ border:0;
+ background:#fff0f6;
+ color:#bd3478;
+ padding:13px 19px;
+ border-radius:25px;
+ font-size:16px;
+ margin-left:5px;
+}
+
+.hero{
+ margin:16px;
+ padding:25px 18px;
+ background:#fff0f6;
+ border-radius:25px;
+ text-align:center;
+}
+
+.hero h1{
+ color:#b92d70;
+ font-size:28px;
+}
+
+.hero p{
+ color:#765568;
+ line-height:1.5;
+}
+
+h2{
+ font-size:22px;
+ margin:24px 16px 14px;
+}
+
+.brands{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:14px;
+ padding:0 16px;
+}
+
+.brand{
+ background:white;
+ border:1px solid #f0dce7;
+ border-radius:25px;
+ min-height:175px;
+ padding:20px 10px;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ text-align:center;
+}
+
+.brand img{
+ width:150px;
+ height:95px;
+ object-fit:contain;
+}
+
+.brand small{
+ color:#a77b94;
+ margin-top:12px;
+ font-size:13px;
+}
+
+.categories{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:14px;
+ padding:0 16px 25px;
+}
+
+.category{
+ background:white;
+ border:1px solid #f0dce7;
+ border-radius:22px;
+ min-height:155px;
+ padding:15px 8px;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+ box-shadow:0 4px 12px #eadde4;
+ cursor:pointer;
+}
+
+.category img{
+ width:130px;
+ height:85px;
+ object-fit:contain;
+}
+
+.category p{
+ color:#805a70;
+ font-size:15px;
+ font-weight:600;
+ margin:10px 0 0;
+}
+
+.category:active{
+ transform:scale(.97);
+}
+
+.detail-view{
+ display:block;
+ padding:18px 16px 30px;
+}
+
+.detail-view h2{
+ margin:10px 0 20px;
+ color:#b92d70;
+}
+
+.subcategory{
+ background:white;
+ border:1px solid #f0dce7;
+ border-radius:17px;
+ padding:20px;
+ margin-bottom:12px;
+ font-size:16px;
+ font-weight:600;
+ color:#765568;
+}
+
+.back{
+ background:#c52d78;
+ color:white;
+ border:0;
+ border-radius:25px;
+ padding:14px 25px;
+ font-size:16px;
+ margin-top:15px;
+}
+
+footer{
+ text-align:center;
+ padding:30px 15px;
+ background:#fff0f6;
+ color:#93617d;
+ line-height:1.8;
+}
+
+footer a{
+ color:#b92d70;
+ font-weight:bold;
+}
+
+@media(max-width:360px){
+ .logo{font-size:23px}
+ .brand img{width:125px}
+}
 </style>
 </head>
+
 <body>
+
 <header>
  <div class="top">
   <div class="logo">🌸 Vita Japan</div>
@@ -36,99 +200,207 @@ footer{text-align:center;padding:25px;background:#fff0f6;color:#895a73;font-size
   </div>
  </div>
 </header>
+
 <section class="hero">
  <h1 id="welcome">Япониядан — сизга!</h1>
- <p id="subtitle">Севимли япон брендлари ва сифатли маҳсулотлар бир жойда.</p>
+ <p id="subtitle">
+ Севимли япон брендлари ва сифатли маҳсулотлар бир жойда.
+ </p>
 </section>
+
 <h2 id="brandTitle">⭐ Машҳур брендлар</h2>
-<section class="brands">
+
+<section class="brands" id="brands">
+
  <div class="brand">
-  <img src="9982848F-1800-4F4E-B962-0D2B02B2F94A.png" alt="UNIQLO" style="width:130px;height:auto;display:block;margin:0 auto 8px;">
+  <img src="9982848F-1800-4F4E-B962-0D2B02B2F94A.png">
   <small>JAPAN FASHION</small>
-</div>
-<div class="brand">
-  <img src="IMG_8948.webp" alt="GU" style="width:130px;height:65px;object-fit:contain;margin:8px auto;">
-  <small>JAPAN FASHION</small>
-</div>
+ </div>
+
  <div class="brand">
-<img src="IMG_8962.webp" alt="GAP" style="width:130px;height:65px;object-fit:contain;margin:8px auto;">
-<small>CASUAL STYLE</small>
-</div>
-  
-<div class="brand">
- <img src="IMG_8978.png" alt="ONITSUKA TIGER" style="width:150px;height:95px;object-fit:contain;">
+  <img src="IMG_8948.webp">
+  <small>JAPAN FASHION</small>
+ </div>
+
+ <div class="brand">
+  <img src="IMG_8962.webp">
+  <small>CASUAL STYLE</small>
+ </div>
+
+ <div class="brand">
+  <img src="IMG_8978.png">
   <small>SPORT STYLE</small>
-</div> <div class="brand">
-  <img src="IMG_8994.png" alt="ON CLOUD" style="width:150px;height:95px;object-fit:contain;">
+ </div>
+
+ <div class="brand">
+  <img src="IMG_8994.png">
   <small>SPORT STYLE</small>
-</div>
-<div class="brand">
-  <img src="louis_vuitton.png.WEBP"
-       alt="LOUIS VUITTON"
-       style="width:150px;height:95px;object-fit:contain;">
+ </div>
+
+ <div class="brand">
+  <img src="louis_vuitton.png.WEBP">
   <small>LUXURY FASHION</small>
-</div>
+ </div>
+
 </section>
+
 <h2 id="catTitle">🛍 Маҳсулот категориялари</h2>
+
 <section class="categories" id="categories"></section>
+
 <footer>
  <b>Vita Japan</b><br>
  Япониядан Ўзбекистонга ❤️<br>
- <a href="https://t.me/VitaJapann">Telegram каналимиз</a>
+ <a href="https://t.me/VitaJapann">
+ Telegram каналимиз
+ </a>
 </footer>
+
 <script>
+
+let lang='uz';
+
 const items=[
- ["👕","UNIQLO кийимлари","Одежда UNIQLO"],
- ["<img src='IMG_8948.webp' style='width:65px;height:45px;object-fit:contain;'>", "GU кийимлари", "Одежда GU"],
- ["👔","GAP кийимлари","Одежда GAP"],
- ["<img src='IMG_8978.png' style='width:150px;height:95px;object-fit:contain;'>", "ONITSUKA TIGER", "ONITSUKA TIGER"],
- 
-["<img src='9FAFC5D2-4618-4D6D-A5DE-A8DBFD37A735.png' style='width:150px;height:95px;object-fit:contain;'>","ON CLOUD пойабзаллари","Обувь ON CLOUD"],
- ["<img src='D05526E3-8F7E-4565-8E10-842F603BFA85.png' style='width:150px;height:95px;object-fit:contain;'>","Қуёшдан ҳимоя","Защита от солнца"],
- ["<img src='C25065CC-414E-430E-AA0E-CF886D1E1B5E.png' style='width:150px;height:95px;object-fit:contain;'>","Озиш маҳсулотлари","Товары для контроля веса"],
- ["<img src='deodorant.png.PNG' style='width:150px;height:95px;object-fit:contain;'>","Дезодорант","Дезодоранты"],
- ["<img src='hair_care.png.PNG' style='width:150px;height:95px;object-fit:contain;'>","Соч парвариши","Уход за волосами"],
-["<img src='vitamins_collagen.png.PNG' style='width:150px;height:95px;object-fit:contain;'>","Витаминлар ва коллаген","Витамины и коллаген"],
- ["<img src='cosmetics.png.PNG' style='width:150px;height:95px;object-fit:contain;'>","Косметика","Косметика"],
- ["<img src='perfume.png.PNG' style='width:150px;height:95px;object-fit:contain;'>","Парфюмерия","Парфюмерия"],
- ["<img src='watches.png.PNG' style='width:150px;height:95px;object-fit:contain;'>","Қўл соатлари","Наручные часы"],
+ {
+  img:'9FAFC5D2-4618-4D6D-A5DE-A8DBFD37A735.png',
+  uz:'Пойабзаллар',
+  ru:'Обувь'
+ },
+ {
+  img:'D05526E3-8F7E-4565-8E10-842F603BFA85.png',
+  uz:'Қуёшдан ҳимоя',
+  ru:'Защита от солнца'
+ },
+ {
+  img:'C25065CC-414E-430E-AA0E-CF886D1E1B5E.png',
+  uz:'Озиш маҳсулотлари',
+  ru:'Товары для контроля веса'
+ },
+ {
+  img:'deodorant.png.PNG',
+  uz:'Дезодорант',
+  ru:'Дезодоранты'
+ },
+ {
+  img:'hair_care.png.PNG',
+  uz:'Соч парвариши',
+  ru:'Уход за волосами'
+ },
+ {
+  img:'vitamins_collagen.png.PNG',
+  uz:'Витаминлар ва коллаген',
+  ru:'Витамины и коллаген'
+ },
+ {
+  img:'cosmetics.png.PNG',
+  uz:'Косметика',
+  ru:'Косметика'
+ },
+ {
+  img:'perfume.png.PNG',
+  uz:'Парфюмерия',
+  ru:'Парфюмерия'
+ },
+ {
+  img:'watches.png.PNG',
+  uz:'Қўл соатлари',
+  ru:'Наручные часы'
+ }
 ];
 
+function render(language){
+
+ lang=language;
+
+ document.getElementById('brandTitle').style.display='';
+ document.getElementById('brands').style.display='grid';
+ document.getElementById('catTitle').style.display='';
+
+ document.getElementById('welcome').textContent=
+ language==='uz'?'Япониядан — сизга!':'Из Японии — для вас!';
+
+ document.getElementById('subtitle').textContent=
+ language==='uz'
+ ?'Севимли япон брендлари ва сифатли маҳсулотлар бир жойда.'
+ :'Любимые японские бренды и качественные товары в одном месте.';
+
+ document.getElementById('brandTitle').textContent=
+ language==='uz'?'⭐ Машҳур брендлар':'⭐ Популярные бренды';
+
+ document.getElementById('catTitle').textContent=
+ language==='uz'?'🛍 Маҳсулот категориялари':'🛍 Категории товаров';
+
+ const box=document.getElementById('categories');
+
+ box.className='categories';
+
+ box.innerHTML=items.map((item,i)=>`
+  <div class="category" onclick="openCategory(${i})">
+   <img src="${item.img}">
+   <p>${language==='uz'?item.uz:item.ru}</p>
+  </div>
+ `).join('');
+}
+
 function openCategory(index){
- if(index!==9){return;
-document.getElementById('brandTitle').style.display='none';
-document.querySelector('.brands').style.display='none';
-document.getElementById('catTitle').style.display='none';            
-  document.getElementById('categories').innerHTML=`
-   <h2>💊 Vitaminlar va kollagen</h2>
-   <div class="category">🍬 DHA vitaminlari</div>
-   <div class="category">🥤 Kollagen ichimliklari</div>
-   <div class="category">💊 Yapon vitaminlari</div>
-   <div class="category">✨ Kollagen kukunlari</div>
-   <button onclick="render('uz')">⬅ Orqaga</button>
+
+ const box=document.getElementById('categories');
+
+ // Boshqa kategoriyalar uchun umumiy sahifa
+ const item=items[index];
+
+ document.getElementById('brandTitle').style.display='none';
+ document.getElementById('brands').style.display='none';
+ document.getElementById('catTitle').style.display='none';
+
+ box.className='detail-view';
+
+ if(index===5){
+
+  box.innerHTML=`
+   <h2>💊 ${lang==='uz'?'Витаминлар ва коллаген':'Витамины и коллаген'}</h2>
+
+   <div class="subcategory">
+    🍬 ${lang==='uz'?'DHA витаминлари':'Витамины DHA'}
+   </div>
+
+   <div class="subcategory">
+    🥤 ${lang==='uz'?'Коллаген ичимликлари':'Коллагеновые напитки'}
+   </div>
+
+   <div class="subcategory">
+    💊 ${lang==='uz'?'Япон витаминлари':'Японские витамины'}
+   </div>
+
+   <div class="subcategory">
+    ✨ ${lang==='uz'?'Коллаген кукунлари':'Коллагеновые порошки'}
+   </div>
+
+   <button class="back" onclick="render(lang)">
+    ⬅ ${lang==='uz'?'Орқага':'Назад'}
+   </button>
+  `;
+
+ }else{
+
+  box.innerHTML=`
+   <h2>${lang==='uz'?item.uz:item.ru}</h2>
+   <p>${lang==='uz'?'Маҳсулотлар тез орада қўшилади.':'Товары скоро появятся.'}</p>
+   <button class="back" onclick="render(lang)">
+    ⬅ ${lang==='uz'?'Орқага':'Назад'}
+   </button>
   `;
  }
+
 }
 
-function render(lang){
- document.getElementById('brandTitle').style.display='';
-document.querySelector('.brands').style.display='';
-document.getElementById('catTitle').style.display='';
- document.getElementById('welcome').textContent=lang==='uz'?'Япониядан — сизга!':'Из Японии — для вас!';
- document.getElementById('subtitle').textContent=lang==='uz'?'Севимли япон брендлари ва сифатли маҳсулотлар бир жойда.':'Любимые японские бренды и качественные товары в одном месте.';
- document.getElementById('brandTitle').textContent=lang==='uz'?'⭐ Машҳур брендлар':'⭐ Популярные бренды';
- document.getElementById('catTitle').textContent=lang==='uz'?'🛍 Маҳсулот категориялари':'🛍 Категории товаров';
-
- document.getElementById('categories').innerHTML=items.map((x,i)=>`<div class="category" onclick="openCategory(${i})">${i===0?'<img src="9982848F-1800-4F4E-B962-0D2B02B2F94A.png" style="width:130px;height:65px;object-fit:contain;margin:8px auto;">':i===1?'<img src="IMG_8948.webp" style="width:130px;height:65px;object-fit:contain;margin:8px auto;">':i===2?'<img src="IMG_8962.webp" style="width:130px;height:65px;object-fit:contain;margin:8px auto;">':`<div class="emoji">${x[0]}</div>`}<p>${lang==='uz'?x[1]:x[2]}</p></div>`).join('');
-}
-
-function setLang(lang){
- render(lang);
+function setLang(language){
+ render(language);
 }
 
 render('uz');
 
 </script>
+
 </body>
 </html>
-
