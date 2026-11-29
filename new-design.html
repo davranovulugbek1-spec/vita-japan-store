@@ -95,7 +95,10 @@ const items=[
 ];
 
 function openCategory(index){
- if(index===9){
+ if(index!==9){return;
+document.getElementById('brandTitle').style.display='none';
+document.querySelector('.brands').style.display='none';
+document.getElementById('catTitle').style.display='none';            
   document.getElementById('categories').innerHTML=`
    <h2>💊 Vitaminlar va kollagen</h2>
    <div class="category">🍬 DHA vitaminlari</div>
@@ -108,6 +111,9 @@ function openCategory(index){
 }
 
 function render(lang){
+ document.getElementById('brandTitle').style.display='';
+document.querySelector('.brands').style.display='';
+document.getElementById('catTitle').style.display='';
  document.getElementById('welcome').textContent=lang==='uz'?'Япониядан — сизга!':'Из Японии — для вас!';
  document.getElementById('subtitle').textContent=lang==='uz'?'Севимли япон брендлари ва сифатли маҳсулотлар бир жойда.':'Любимые японские бренды и качественные товары в одном месте.';
  document.getElementById('brandTitle').textContent=lang==='uz'?'⭐ Машҳур брендлар':'⭐ Популярные бренды';
