@@ -229,8 +229,13 @@ const d=categoryDetails[i];
 document.getElementById('brandSection').style.display='none';
 document.querySelector('.promo').style.display='none';
 
+const bigImage = i===5
+? '<img src="vitamins_collagen.png.PNG" style="width:100%;height:220px;object-fit:contain;border-radius:15px;margin-bottom:15px;">'
+: '';
+
 document.getElementById('categorySection').innerHTML=`
 <div class="detail">
+${bigImage}
 <h3>${d[0]} ${currentLang==='uz'?d[1]:d[2]}</h3>
 <p>${currentLang==='uz'?'Mahsulotlar haqida ma’lumot olish va buyurtma berish uchun Telegram kanalimizga murojaat qiling.':'Чтобы узнать о товарах и оформить заказ, свяжитесь с нами через Telegram.'}</p>
 <a class="cta" href="https://t.me/VitaJapann">Telegram →</a><br>
@@ -238,7 +243,6 @@ document.getElementById('categorySection').innerHTML=`
 </div>`;
 window.scrollTo(0,0);
 }
-
 const originalCategories=document.getElementById('categories').innerHTML;
 
 function goBack(){
