@@ -232,9 +232,7 @@ document.querySelector('.hero').innerHTML = image;
 document.getElementById('categorySection').innerHTML=`
 <div class="detail">
 
-<h3>${d[0]} ${currentLang==='uz'?d[1]:d[2]}</h3>
-<p>${currentLang==='uz'?'Mahsulotlar haqida ma’lumot olish va buyurtma berish uchun Telegram kanalimizga murojaat qiling.':'Чтобы узнать о товарах и оформить заказ, свяжитесь с нами через Telegram.'}</p>
-<a class="cta" href="https://t.me/VitaJapann">Telegram →</a><br>
+
 <button class="back" onclick="goBack()">${translations[currentLang].back}</button>
 </div>`;
 window.scrollTo(0,0);
