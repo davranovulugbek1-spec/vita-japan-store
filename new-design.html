@@ -229,7 +229,7 @@ const d=categoryDetails[i];
 
 document.getElementById('brandSection').style.display='none';
 document.querySelector('.promo').style.display='none';
-
+document.querySelector('.hero').style.display = i===5 ? 'none' : 'block';
 const image = i===5
 ? '<img src="vitamins_collagen.png.PNG" style="width:100%;height:auto;display:block;border-radius:12px;margin-bottom:15px;">'
 : '';
