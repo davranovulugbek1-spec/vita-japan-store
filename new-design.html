@@ -233,7 +233,7 @@ document.querySelector('.hero').style.display = i===5 ? 'block' : 'none';
 const image = i===5
 ? '<img src="vitamins_collagen.png.PNG" style="width:100%;height:auto;display:block;border-radius:12px;margin-bottom:15px;">'
 : '';
-
+document.querySelector('.hero').innerHTML = image;
 document.getElementById('categorySection').innerHTML=`
 <div class="detail">
 ${image}
