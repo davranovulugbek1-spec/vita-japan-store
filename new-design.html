@@ -339,6 +339,30 @@ function sendOrder(){
   window.location.href='https://t.me/share/url?url=https%3A%2F%2Ft.me%2FVitaJapann&text='+message;
 }
 
+function openCategory(index){
+  if(index !== 5) return;
+
+  history.pushState({}, '', '#category=5');
+
+  document.getElementById('brandSection').style.display='none';
+  document.querySelector('.promo').style.display='none';
+  document.querySelector('.hero').style.display='none';
+
+  const p = products[0];
+
+  document.getElementById('categorySection').innerHTML = `
+    <div class="detail" onclick="openProduct('${p.id}')">
+      <img src="${p.image}" style="width:100%;max-height:250px;object-fit:contain;">
+      <h2>${p.name}</h2>
+      <p>${p.quantity}</p>
+      <h2 style="color:#c0005a;">$${p.price}</h2>
+      <button class="cta">Mahsulotni ko‘rish →</button>
+    </div>
+  `;
+
+  window.scrollTo(0,0);
+}
+
 const originalCategories=document.getElementById('categories').innerHTML;
 
 function goBack(){
