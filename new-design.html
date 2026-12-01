@@ -219,40 +219,124 @@ const categoryDetails=[
 ['⌚','Qo‘l soatlari','Часы']
 ];
 
-function openCategory(i){
-const d=categoryDetails[i];
 
-document.getElementById('brandSection').style.display='none';
-document.querySelector('.promo').style.display='none';
-document.querySelector('.hero').style.display = i===5 ? 'block' : 'none';
-const image = i===5
-? '<img src="vitamins_collagen.png.PNG" style="width:100%;height:auto;display:block;border-radius:12px;margin-bottom:15px;">'
-: '';
-document.querySelector('.hero').innerHTML = image;
-document.getElementById('categorySection').innerHTML=`
-<div class="detail">
+const products = [
+  {
+    id: 'collagen-c-jelly',
+    name: 'Earth Pharmaceutical Collagen C Jelly',
+    image: 'collagen_c_jelly.jpeg.PNG',
+    price: 18,
+    oldPrice: 22,
+    quantity: '31 dona • 10 g',
+    flavor: 'Rezavor mevalar ta’mi',
+    description: 'Collagen C Jelly — jele shaklidagi kollagen mahsuloti.'
+  }
+];
 
-<div style="display:flex;gap:14px;overflow-x:auto;padding:10px 2px 18px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;">
+let cart = JSON.parse(localStorage.getItem('vitaCart') || '[]');
 
-  <div style="flex:0 0 190px;scroll-snap-align:start;border:1px solid #f0d8e4;border-radius:14px;padding:10px;background:#fff;box-sizing:border-box;">
-    <img src="collagen_c_jelly.jpeg.PNG" style="width:100%;height:145px;object-fit:contain;border-radius:10px;">
-    <h3 style="font-size:15px;margin:10px 0;">🍓 Earth Pharmaceutical  Collagen C Jelly</h3>
-  
-    <p style="font-size:12px;">✨ 31 dona • 10 g</p>
-    <p style="font-size:12px;">🫐 Rezavor mevalar ta’mi</p>
-    <p style="font-size:12px;">Eski narxi: <del>$22</del></p>
-    <h3 style="color:#c0005a;font-size:19px;">$18</h3>
-  </div>
+function saveCart(){
+  localStorage.setItem('vitaCart', JSON.stringify(cart));
+}
 
-</div>
-<p>Buyurtma uchun Telegram orqali bog‘laning.</p>
-<a class="cta" href="https://t.me/VitaJapann">Telegram orqali buyurtma →</a>
-<br><br>
+function addToCart(id){
+  const item = cart.find(p => p.id === id);
+  if(item){
+    item.qty++;
+  }else{
+    cart.push({id:id, qty:1});
+  }
+  saveCart();
+  alert('Mahsulot savatchaga qo‘shildi!');
+}
 
+function changeQty(id, amount){
+  const item = cart.find(p => p.id === id);
+  if(!item) return;
+  item.qty += amount;
+  cart = cart.filter(p => p.qty > 0);
+  saveCart();
+  openCart();
+}
 
-<button class="back" onclick="goBack()">${translations[currentLang].back}</button>
-</div>`;
-window.scrollTo(0,0);
+function openProduct(id){
+  const p = products.find(x => x.id === id);
+  if(!p) return;
+
+  history.pushState({}, '', '#product=' + id);
+
+  document.getElementById('brandSection').style.display='none';
+  document.querySelector('.promo').style.display='none';
+  document.querySelector('.hero').style.display='none';
+
+  document.getElementById('categorySection').innerHTML=`
+  <div class="detail">
+    <img src="${p.image}" style="width:100%;max-height:300px;object-fit:contain;">
+    <h2>${p.name}</h2>
+    <p>${p.quantity}</p>
+    <p>${p.flavor}</p>
+    <p>${p.description}</p>
+    <p>Eski narxi: <del>$${p.oldPrice}</del></p>
+    <h2 style="color:#c0005a;">$${p.price}</h2>
+    <button class="cta" onclick="addToCart('${p.id}')">🛒 Savatchaga qo‘shish</button>
+    <br><br>
+    <button class="back" onclick="openCategory(5)">← Orqaga</button>
+    <button class="back" onclick="openCart()">🛒 Savatcha (${cart.reduce((s,p)=>s+p.qty,0)})</button>
+  </div>`;
+  window.scrollTo(0,0);
+}
+
+function openCart(){
+  history.pushState({}, '', '#cart');
+  document.getElementById('brandSection').style.display='none';
+  document.querySelector('.promo').style.display='none';
+  document.querySelector('.hero').style.display='none';
+
+  let total = 0;
+
+  let items = cart.map(item => {
+    const p = products.find(x => x.id === item.id);
+    if(!p) return '';
+    total += p.price * item.qty;
+    return `
+      <div style="padding:12px;border-bottom:1px solid #eee;">
+        <b>${p.name}</b>
+        <p>$${p.price} × ${item.qty}</p>
+        <button onclick="changeQty('${p.id}',-1)">−</button>
+        ${item.qty}
+        <button onclick="changeQty('${p.id}',1)">+</button>
+      </div>`;
+  }).join('');
+
+  document.getElementById('categorySection').innerHTML=`
+    <div class="detail">
+      <h2>🛒 Savatcham</h2>
+      ${items || '<p>Savatcha hozircha bo‘sh.</p>'}
+      <h2 style="color:#c0005a;">Jami: $${total}</h2>
+      <button class="cta" onclick="sendOrder()">Telegram orqali buyurtma →</button>
+      <br><br>
+      <button class="back" onclick="openCategory(5)">← Orqaga</button>
+    </div>`;
+  window.scrollTo(0,0);
+}
+
+function sendOrder(){
+  if(!cart.length){
+    alert('Savatcha bo‘sh!');
+    return;
+  }
+  let message = 'Vita Japan buyurtmasi:%0A';
+  cart.forEach(item => {
+    const p = products.find(x => x.id === item.id);
+    if(p) message += '%0A' + encodeURIComponent(p.name) +
+      ' x ' + item.qty + ' = $' + (p.price * item.qty);
+  });
+  message += '%0A%0AJami: $' +
+    cart.reduce((s,item)=>{
+      const p=products.find(x=>x.id===item.id);
+      return s+(p ? p.price*item.qty : 0);
+    },0);
+  window.location.href='https://t.me/share/url?url=https%3A%2F%2Ft.me%2FVitaJapann&text='+message;
 }
 
 const originalCategories=document.getElementById('categories').innerHTML;
