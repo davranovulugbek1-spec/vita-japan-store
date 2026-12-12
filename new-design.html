@@ -401,5 +401,42 @@ setLang(currentLang);
 
 setLang('uz');
 </script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyDD77VtKwXkNhdt2Tf9MS2MR7l-8AuaaEw",
+  authDomain: "vitajapan.firebaseapp.com",
+  projectId: "vitajapan",
+  storageBucket: "vitajapan.firebasestorage.app",
+  messagingSenderId: "430885075432",
+  appId: "1:430885075432:web:378edee29cc4eaa8568c5d",
+  measurementId: "G-J80S8FLT8K"
+};
+
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+const db = firebase.firestore();
+
+function adminLogin() {
+  const email = prompt("Admin Gmail:");
+  if (!email) return;
+
+  const password = prompt("Admin paroli:");
+  if (!password) return;
+
+  auth.signInWithEmailAndPassword(email, password)
+    .then(() => alert("Admin tizimiga muvaffaqiyatli kirdingiz!"))
+    .catch(error => alert("Xato: " + error.message));
+}
+
+const adminButton = document.createElement("button");
+adminButton.textContent = "ADMIN";
+adminButton.style = "position:fixed;bottom:15px;right:15px;z-index:9999;padding:12px 20px;background:#bd0759;color:white;border:0;border-radius:10px;";
+adminButton.onclick = adminLogin;
+document.body.appendChild(adminButton);
+</script>
 </body>
 </html>
