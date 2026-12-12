@@ -395,14 +395,18 @@ function openCategory(index){
 const originalCategories=document.getElementById('categories').innerHTML;
 
 function goBack(){
-document.getElementById('brandSection').style.display='block';
-document.querySelector('.promo').style.display='flex';
-document.getElementById('categorySection').innerHTML=`
-<div class="section-head">
-<h2 id="catTitle">${translations[currentLang].catTitle}</h2>
-</div>
-<div class="categories" id="categories">${originalCategories}</div>`;
-setLang(currentLang);
+  // Clear the category hash so refreshing the home page stays on the home page.
+  history.replaceState({}, '', location.pathname + location.search);
+
+  document.getElementById('brandSection').style.display='block';
+  document.querySelector('.promo').style.display='flex';
+  document.querySelector('.hero').style.display='block';
+  document.getElementById('categorySection').innerHTML=`
+    <div class="section-head">
+      <h2 id="catTitle">${translations[currentLang].catTitle}</h2>
+    </div>
+    <div class="categories" id="categories">${originalCategories}</div>`;
+  setLang(currentLang);
 }
 
 setLang('uz');
