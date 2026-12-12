@@ -57,6 +57,27 @@ section{margin:0 14px 24px}
 .detail{background:white;border:1px solid #f2d7e3;border-radius:18px;padding:18px}
 .detail h3{margin-top:0;color:#a20a50}
 .back{border:0;border-radius:20px;background:#bd0759;color:white;padding:10px 16px;font-weight:700;margin-top:12px}
+
+.horizontal-products{
+  display:flex;
+  gap:14px;
+  overflow-x:auto;
+  overflow-y:hidden;
+  padding:4px 2px 14px;
+  scroll-snap-type:x mandatory;
+  -webkit-overflow-scrolling:touch;
+}
+.horizontal-product-card{
+  flex:0 0 84%;
+  max-width:340px;
+  background:#fff;
+  border:1px solid #f2d7e3;
+  border-radius:16px;
+  padding:14px;
+  scroll-snap-align:start;
+}
+.horizontal-products::-webkit-scrollbar{height:5px}
+.horizontal-products::-webkit-scrollbar-thumb{background:#efbfd2;border-radius:8px}
 footer{text-align:center;background:#ffedf4;color:#8d5570;padding:23px 12px;border-radius:25px 25px 0 0;margin-top:28px}
 footer a{color:#b20b58;font-weight:700}
 @media(min-width:600px){
@@ -372,7 +393,7 @@ function openCategory(index){
   );
 
   const cards = matching.map(p => `
-    <div style="background:#fff;border:1px solid #f2d7e3;border-radius:16px;padding:14px;margin:12px 0;">
+    <div class="horizontal-product-card">
       <img src="${p.image || ''}" alt="" style="width:100%;max-height:230px;object-fit:contain;">
       <h3>${p.name || ''}</h3>
       <p>${p.quantity || ''}</p>
@@ -386,7 +407,9 @@ function openCategory(index){
   document.getElementById('categorySection').innerHTML = `
     <div class="detail">
       <h2>${visibleName}</h2>
-      ${cards || '<p>Bu kategoriyada hozircha mahsulot yo‘q.</p>'}
+      <div class="horizontal-products">
+        ${cards || '<p>Bu kategoriyada hozircha mahsulot yo‘q.</p>'}
+      </div>
       <button class="back" onclick="goBack()">← Orqaga</button>
     </div>`;
   window.scrollTo(0,0);
