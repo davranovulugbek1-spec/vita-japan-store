@@ -423,32 +423,31 @@ setLang('uz');
   if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
   const storeDb = firebase.firestore();
 
-  async function loadStoreProducts(){
-    try {
-      const snapshot = await storeDb.collection('products').get();
-      if (!snapshot.empty) {
-        const liveProducts = snapshot.docs.map(doc => {
-          const data = doc.data();
-          return {
-            id: doc.id,
-            name: data.name || '',
-            image: data.image || '',
-            price: Number(data.price || 0),
-            oldPrice: Number(data.oldPrice || 0),
-            quantity: data.quantity || '',
-            flavor: data.flavor || '',
-            description: data.description || '',
-            category: data.category || ''
-          };
-        });
-        products.splice(0, products.length, ...liveProducts);
-      }
-    } catch (error) {
-      console.error('Vita Japan mahsulotlarini yuklashda xato:', error);
-    }
+  function showLiveProducts(snapshot){
+    const liveProducts = snapshot.docs.map(doc => {
+      const data = doc.data();
+      return {
+        id: doc.id,
+        name: data.name || '',
+        image: data.image || '',
+        price: Number(data.price || 0),
+        oldPrice: Number(data.oldPrice || 0),
+        quantity: data.quantity || '',
+        flavor: data.flavor || '',
+        description: data.description || '',
+        category: data.category || ''
+      };
+    });
+    products.splice(0, products.length, ...liveProducts);
+
+    // If a category is already open, refresh it immediately with Firebase data.
+    const match = location.hash.match(/category=(\d+)/);
+    if (match) openCategory(Number(match[1]));
   }
 
-  loadStoreProducts();
+  storeDb.collection('products').onSnapshot(showLiveProducts, error => {
+    console.error('Vita Japan mahsulotlarini yuklashda xato:', error);
+  });
   </script>
 </body>
 </html>
