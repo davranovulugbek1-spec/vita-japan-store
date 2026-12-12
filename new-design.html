@@ -73,7 +73,7 @@ section{margin:0 14px 24px}
   width:72%;
   max-width:290px;
   min-width:0;
-  min-height:620px;
+  min-height:500px;
   display:flex;
   flex-direction:column;
   align-items:stretch;
@@ -81,25 +81,25 @@ section{margin:0 14px 24px}
   background:#fff;
   border:1px solid #f2d7e3;
   border-radius:16px;
-  padding:11px;
+  padding:9px;
   scroll-snap-align:start;
 }
 .horizontal-product-card img{
   display:block;
   width:100%;
-  height:230px;
-  max-height:230px;
+  height:190px;
+  max-height:190px;
   object-fit:contain;
-  flex:0 0 230px;
+  flex:0 0 190px;
 }
 .horizontal-product-card h3{
-  min-height:2.5em;
+  min-height:2em;
   margin:10px 0;
   overflow-wrap:anywhere;
 }
 .horizontal-product-card p{
   overflow-wrap:anywhere;
-  margin:8px 0 12px;
+  margin:5px 0 7px;
 }
 .horizontal-product-card p:nth-of-type(1),
 .horizontal-product-card p:nth-of-type(2){
@@ -459,7 +459,7 @@ function openCategory(index){
 
   const cards = matching.map(p => `
     <div class="horizontal-product-card">
-      <img src="${p.image || ''}" alt="" style="width:100%;height:230px;max-height:230px;object-fit:contain;">
+      <img src="${p.image || ''}" alt="" style="width:100%;height:190px;max-height:190px;object-fit:contain;">
       <h3>${p.name || ''}</h3>
       <p>${p.quantity || ''}</p>
       <p>${p.flavor || ''}</p>
