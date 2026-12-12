@@ -88,18 +88,19 @@ footer a{color:#b20b58;font-weight:700}
 .categories{grid-template-columns:repeat(4,1fr)}
 }
 
-/* More visible soft mint-green tint for previously white areas */
-body{background:#eaf6ee}
-header{background:linear-gradient(135deg,#f7fff9 0%,#e2f3e7 100%)}
-.brand,.detail,.horizontal-product-card{
-  background:linear-gradient(145deg,#f8fff9 0%,#e6f4e9 100%);
-  box-shadow:0 4px 14px rgba(56,120,76,.10);
+/* Slightly richer blush tone and delicate sakura pattern inside category pages */
+body{background:#fff1f7}
+.detail{
+  background-color:#fffafd;
+  background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22120%22%20height%3D%22110%22%20viewBox%3D%220%200%20120%20110%22%3E%0A%3Cg%20fill%3D%22%23e9a2bf%22%20opacity%3D%22.22%22%20transform%3D%22translate%2824%2025%29%22%3E%0A%3Cellipse%20cx%3D%220%22%20cy%3D%22-8%22%20rx%3D%224.5%22%20ry%3D%228%22/%3E%3Cellipse%20cx%3D%227.6%22%20cy%3D%22-2.5%22%20rx%3D%224.5%22%20ry%3D%228%22%20transform%3D%22rotate%2872%207.6%20-2.5%29%22/%3E%3Cellipse%20cx%3D%224.7%22%20cy%3D%226.5%22%20rx%3D%224.5%22%20ry%3D%228%22%20transform%3D%22rotate%28144%204.7%206.5%29%22/%3E%3Cellipse%20cx%3D%22-4.7%22%20cy%3D%226.5%22%20rx%3D%224.5%22%20ry%3D%228%22%20transform%3D%22rotate%28216%20-4.7%206.5%29%22/%3E%3Cellipse%20cx%3D%22-7.6%22%20cy%3D%22-2.5%22%20rx%3D%224.5%22%20ry%3D%228%22%20transform%3D%22rotate%28288%20-7.6%20-2.5%29%22/%3E%3Ccircle%20r%3D%223.2%22%20fill%3D%22%23d88aab%22/%3E%0A%3C/g%3E%0A%3Cg%20fill%3D%22%23e9a2bf%22%20opacity%3D%22.16%22%20transform%3D%22translate%2888%2078%29%22%3E%0A%3Cellipse%20cx%3D%220%22%20cy%3D%22-7%22%20rx%3D%224%22%20ry%3D%227%22/%3E%3Cellipse%20cx%3D%226.7%22%20cy%3D%22-2.2%22%20rx%3D%224%22%20ry%3D%227%22%20transform%3D%22rotate%2872%206.7%20-2.2%29%22/%3E%3Cellipse%20cx%3D%224.1%22%20cy%3D%225.7%22%20rx%3D%224%22%20ry%3D%227%22%20transform%3D%22rotate%28144%204.1%205.7%29%22/%3E%3Cellipse%20cx%3D%22-4.1%22%20cy%3D%225.7%22%20rx%3D%224%22%20ry%3D%227%22%20transform%3D%22rotate%28216%20-4.1%205.7%29%22/%3E%3Cellipse%20cx%3D%22-6.7%22%20cy%3D%22-2.2%22%20rx%3D%224%22%20ry%3D%227%22%20transform%3D%22rotate%28288%20-6.7%20-2.2%29%22/%3E%3Ccircle%20r%3D%222.8%22%20fill%3D%22%23d88aab%22/%3E%0A%3C/g%3E%3C/svg%3E");
+  background-repeat:repeat;
+  border-color:#edc3d5;
 }
-.category{
-  background:linear-gradient(145deg,#f7fff9 0%,#dff0e3 100%);
-}
-section{
-  background:transparent;
+.horizontal-product-card{
+  background-color:#fffafd;
+  background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22120%22%20height%3D%22110%22%20viewBox%3D%220%200%20120%20110%22%3E%0A%3Cg%20fill%3D%22%23e9a2bf%22%20opacity%3D%22.22%22%20transform%3D%22translate%2824%2025%29%22%3E%0A%3Cellipse%20cx%3D%220%22%20cy%3D%22-8%22%20rx%3D%224.5%22%20ry%3D%228%22/%3E%3Cellipse%20cx%3D%227.6%22%20cy%3D%22-2.5%22%20rx%3D%224.5%22%20ry%3D%228%22%20transform%3D%22rotate%2872%207.6%20-2.5%29%22/%3E%3Cellipse%20cx%3D%224.7%22%20cy%3D%226.5%22%20rx%3D%224.5%22%20ry%3D%228%22%20transform%3D%22rotate%28144%204.7%206.5%29%22/%3E%3Cellipse%20cx%3D%22-4.7%22%20cy%3D%226.5%22%20rx%3D%224.5%22%20ry%3D%228%22%20transform%3D%22rotate%28216%20-4.7%206.5%29%22/%3E%3Cellipse%20cx%3D%22-7.6%22%20cy%3D%22-2.5%22%20rx%3D%224.5%22%20ry%3D%228%22%20transform%3D%22rotate%28288%20-7.6%20-2.5%29%22/%3E%3Ccircle%20r%3D%223.2%22%20fill%3D%22%23d88aab%22/%3E%0A%3C/g%3E%0A%3Cg%20fill%3D%22%23e9a2bf%22%20opacity%3D%22.16%22%20transform%3D%22translate%2888%2078%29%22%3E%0A%3Cellipse%20cx%3D%220%22%20cy%3D%22-7%22%20rx%3D%224%22%20ry%3D%227%22/%3E%3Cellipse%20cx%3D%226.7%22%20cy%3D%22-2.2%22%20rx%3D%224%22%20ry%3D%227%22%20transform%3D%22rotate%2872%206.7%20-2.2%29%22/%3E%3Cellipse%20cx%3D%224.1%22%20cy%3D%225.7%22%20rx%3D%224%22%20ry%3D%227%22%20transform%3D%22rotate%28144%204.1%205.7%29%22/%3E%3Cellipse%20cx%3D%22-4.1%22%20cy%3D%225.7%22%20rx%3D%224%22%20ry%3D%227%22%20transform%3D%22rotate%28216%20-4.1%205.7%29%22/%3E%3Cellipse%20cx%3D%22-6.7%22%20cy%3D%22-2.2%22%20rx%3D%224%22%20ry%3D%227%22%20transform%3D%22rotate%28288%20-6.7%20-2.2%29%22/%3E%3Ccircle%20r%3D%222.8%22%20fill%3D%22%23d88aab%22/%3E%0A%3C/g%3E%3C/svg%3E");
+  background-repeat:repeat;
+  border-color:#edc3d5;
 }
 
 </style>
