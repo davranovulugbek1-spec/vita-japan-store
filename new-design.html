@@ -68,12 +68,12 @@ section{margin:0 14px 24px}
   -webkit-overflow-scrolling:touch;
 }
 .horizontal-product-card{
-  flex:0 0 84%;
-  max-width:340px;
+  flex:0 0 72%;
+  max-width:290px;
   background:#fff;
   border:1px solid #f2d7e3;
   border-radius:16px;
-  padding:14px;
+  padding:11px;
   scroll-snap-align:start;
 }
 .horizontal-products::-webkit-scrollbar{height:5px}
@@ -394,7 +394,7 @@ function openCategory(index){
 
   const cards = matching.map(p => `
     <div class="horizontal-product-card">
-      <img src="${p.image || ''}" alt="" style="width:100%;max-height:230px;object-fit:contain;">
+      <img src="${p.image || ''}" alt="" style="width:100%;max-height:180px;object-fit:contain;">
       <h3>${p.name || ''}</h3>
       <p>${p.quantity || ''}</p>
       <p>${p.flavor || ''}</p>
