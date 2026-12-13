@@ -132,6 +132,33 @@ section{margin:0 14px 24px}
 }
 .horizontal-products::-webkit-scrollbar{height:5px}
 .horizontal-products::-webkit-scrollbar-thumb{background:#efbfd2;border-radius:8px}
+
+.price-pill{
+  width:100%;
+  min-height:48px;
+  box-sizing:border-box;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin:12px 0 16px;
+  padding:8px 18px;
+  border:2px solid #e9bfd0;
+  border-radius:999px;
+  background:#fff;
+}
+.price-pill del{
+  color:#999;
+  font-size:18px;
+  text-decoration:line-through;
+  text-decoration-thickness:1.5px;
+}
+.price-pill b{
+  color:#c0005a;
+  font-size:23px;
+  font-weight:800;
+  margin-left:auto;
+}
 footer{text-align:center;background:#ffedf4;color:#8d5570;padding:23px 12px;border-radius:25px 25px 0 0;margin-top:28px}
 footer a{color:#b20b58;font-weight:700}
 @media(min-width:600px){
@@ -503,8 +530,10 @@ function openCategory(index){
       <h3>${p.name || ''}</h3>
       <p>${p.quantity || ''}</p>
       <p>${p.flavor || ''}</p>
-      <p><del style="color:#999;">${p.oldPrice ? '$'+p.oldPrice : ''}</del>
-      <b style="color:#c0005a;font-size:21px;">$${p.price ?? 0}</b></p>
+      <div class="price-pill">
+        ${p.oldPrice ? `<del>$${p.oldPrice}</del>` : '<span></span>'}
+        <b>$${p.price ?? 0}</b>
+      </div>
       <button class="cta" onclick="openProduct('${p.id}')">Mahsulotni ko‘rish →</button>
     </div>`).join('');
 
@@ -535,8 +564,10 @@ function openBrand(brandName){
       <h3>${p.name || ''}</h3>
       <p>${p.quantity || ''}</p>
       <p>${p.flavor || ''}</p>
-      <p><del style="color:#999;">${p.oldPrice ? '$'+p.oldPrice : ''}</del>
-      <b style="color:#c0005a;font-size:21px;">$${p.price ?? 0}</b></p>
+      <div class="price-pill">
+        ${p.oldPrice ? `<del>$${p.oldPrice}</del>` : '<span></span>'}
+        <b>$${p.price ?? 0}</b>
+      </div>
       <button class="cta" onclick="openProduct('${p.id}')">Mahsulotni ko‘rish →</button>
     </div>`).join('');
 
