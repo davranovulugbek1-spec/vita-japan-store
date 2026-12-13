@@ -555,6 +555,9 @@ function goBack(){
   setLang(currentLang);
 }
 
+// Har safar sahifa yangilanganda bosh oynani ochish uchun eski hashni tozalaymiz.
+history.replaceState({}, '', location.pathname + location.search);
+
 setLang('uz');
 </script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
@@ -591,9 +594,7 @@ setLang('uz');
     });
     products.splice(0, products.length, ...liveProducts);
 
-    // If a category is already open, refresh it immediately with Firebase data.
-    const match = location.hash.match(/category=(\d+)/);
-    if (match) openCategory(Number(match[1]));
+    // Firebase mahsulotlari yangilanganda sahifa o‘z-o‘zidan kategoriyaga o‘tmaydi.
   }
 
   storeDb.collection('products').onSnapshot(showLiveProducts, error => {
