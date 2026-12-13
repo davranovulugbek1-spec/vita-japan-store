@@ -1,0 +1,75 @@
+<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Vita Japan Admin</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff6fa;color:#34232d;font-family:Arial,sans-serif}header{background:white;padding:16px;box-shadow:0 2px 12px #9d315018;display:flex;justify-content:space-between;align-items:center}h1{font-size:22px;color:#bd0759;margin:0}.wrap{max-width:850px;margin:20px auto;padding:0 14px}.card{background:white;border:1px solid #f1d3e0;border-radius:16px;padding:16px;margin-bottom:15px}input,textarea,button{font:inherit;width:100%;padding:12px;border-radius:10px;border:1px solid #e6c7d5;margin:6px 0}button{background:#bd0759;color:white;border:0;font-weight:bold}button.secondary{background:#fff0f6;color:#a20a50;border:1px solid #efc7d8}button.danger{background:#8e193f}.grid,.actions{display:flex;gap:8px}.hidden{display:none}.item{border-top:1px solid #f0dce5;padding:12px 0}.item img{width:65px;height:65px;object-fit:contain;float:left;margin-right:10px}.small{font-size:13px;color:#765b69}.actions button{flex:1}@media(max-width:520px){.grid{display:block}}
+</style></head><body><header><h1>🌸 Vita Japan — Admin</h1><button id="logout" class="secondary hidden" style="width:auto">Chiqish</button></header><main class="wrap">
+<section id="login" class="card"><h2>Admin kirish</h2><input id="email" type="email" placeholder="Admin Gmail"><input id="password" type="password" placeholder="Parol"><button id="loginBtn">Kirish</button><p id="loginMsg" class="small">Firebase hisobingiz bilan kiring.</p></section>
+<section id="panel" class="hidden"><div class="card"><h2 id="formTitle">Yangi mahsulot qo‘shish</h2>
+<input id="docId" placeholder="Mahsulot ID (masalan: collagen-c-jelly)"><input id="name" placeholder="Mahsulot nomi">
+<div class="grid"><input id="price" type="number" step=".01" placeholder="Narxi ($)"><input id="oldPrice" type="number" step=".01" placeholder="Eski narxi ($)"></div>
+<input id="category" placeholder="Kategoriya">
+<label for="imageFile" class="small" style="display:block;margin-top:8px">Mahsulot rasmini telefondan tanlang</label>
+<input id="imageFile" type="file" accept="image/*">
+<div id="imageStatus" class="small">Rasm tanlasangiz, avtomatik siqilib mahsulotga biriktiriladi.</div>
+<img id="imagePreview" class="hidden" alt="Rasm ko‘rinishi" style="max-width:150px;max-height:150px;object-fit:contain;border:1px solid #f1d3e0;border-radius:10px;padding:5px">
+<input id="image" placeholder="Yoki rasm URL manzilini kiriting">
+<input id="quantity" placeholder="Miqdori"><input id="flavor" placeholder="Ta’mi / turi"><textarea id="description" rows="3" placeholder="Mahsulot tavsifi"></textarea>
+<div class="actions"><button id="saveBtn">Saqlash</button><button id="clearBtn" class="secondary">Tozalash</button></div><p id="status" class="small"></p></div><div class="card"><h2>Mahsulotlar</h2><div id="products">Yuklanmoqda…</div></div></section></main>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script>
+const firebaseConfig={apiKey:"AIzaSyDD77VtKwXkNhdt2Tf9MS2MR7l-8AuaaEw",authDomain:"vitajapan.firebaseapp.com",projectId:"vitajapan",storageBucket:"vitajapan.firebasestorage.app",messagingSenderId:"430885075432",appId:"1:430885075432:web:378edee29cc4eaa8568c5d",measurementId:"G-J80S8FLT8K"};
+firebase.initializeApp(firebaseConfig);const auth=firebase.auth(),db=firebase.firestore(),$=id=>document.getElementById(id);let editingId=null;
+function say(t){$('status').textContent=t}
+function clearForm(){editingId=null;['docId','name','price','oldPrice','category','image','quantity','flavor','description','imageFile'].forEach(x=>$(x).value='');$('imagePreview').classList.add('hidden');$('imageStatus').textContent='Rasm tanlasangiz, avtomatik siqilib mahsulotga biriktiriladi.';$('docId').disabled=false;$('formTitle').textContent='Yangi mahsulot qo‘shish';$('saveBtn').textContent='Saqlash';say('')}
+function compressImage(file){
+ return new Promise((resolve,reject)=>{
+  if(!file || !file.type.startsWith('image/')) return reject(new Error('Rasm faylini tanlang.'));
+  const reader=new FileReader();
+  reader.onerror=()=>reject(new Error('Rasmni o‘qib bo‘lmadi.'));
+  reader.onload=()=>{
+   const img=new Image();
+   img.onerror=()=>reject(new Error('Rasm ochilmadi.'));
+   img.onload=()=>{
+    const scale=Math.min(1,900/Math.max(img.width,img.height));
+    const canvas=document.createElement('canvas');
+    canvas.width=Math.max(1,Math.round(img.width*scale));
+    canvas.height=Math.max(1,Math.round(img.height*scale));
+    const ctx=canvas.getContext('2d');
+    ctx.fillStyle='#ffffff';ctx.fillRect(0,0,canvas.width,canvas.height);
+    ctx.drawImage(img,0,0,canvas.width,canvas.height);
+    let quality=.82;
+    const make=()=>{
+     canvas.toBlob(blob=>{
+      if(!blob) return reject(new Error('Rasmni siqib bo‘lmadi.'));
+      if(blob.size>250*1024 && quality>.42){quality-=.1;make();return}
+      if(blob.size>250*1024) return reject(new Error('Rasm juda katta. Kichikroq rasm tanlang.'));
+      const fr=new FileReader();
+      fr.onload=()=>resolve(fr.result);
+      fr.onerror=()=>reject(new Error('Siqilgan rasmni o‘qib bo‘lmadi.'));
+      fr.readAsDataURL(blob);
+     },'image/jpeg',quality);
+    };
+    make();
+   };
+   img.src=reader.result;
+  };
+  reader.readAsDataURL(file);
+ });
+}
+$('imageFile').onchange=async()=>{
+ const file=$('imageFile').files[0];if(!file)return;
+ $('imageStatus').textContent='Rasm tayyorlanmoqda…';
+ try{
+  const dataUrl=await compressImage(file);
+  $('image').value=dataUrl;
+  $('imagePreview').src=dataUrl;$('imagePreview').classList.remove('hidden');
+  $('imageStatus').textContent='Rasm tayyor. Endi Saqlash tugmasini bosing.';
+ }catch(e){$('imageStatus').textContent=e.message;$('imageFile').value=''}
+};
+$('loginBtn').onclick=async()=>{ $('loginMsg').textContent='Tekshirilmoqda…';try{await auth.signInWithEmailAndPassword($('email').value.trim(),$('password').value);$('password').value=''}catch(e){$('loginMsg').textContent='Kirish xatosi: '+e.message}};
+$('logout').onclick=()=>auth.signOut();auth.onAuthStateChanged(user=>{$('login').classList.toggle('hidden',!!user);$('panel').classList.toggle('hidden',!user);$('logout').classList.toggle('hidden',!user);if(user)loadProducts()});
+$('clearBtn').onclick=clearForm;
+$('saveBtn').onclick=async()=>{const id=editingId||$('docId').value.trim();if(!id||!$('name').value.trim()){say('Mahsulot ID va nomini kiriting.');return}const data={name:$('name').value.trim(),price:Number($('price').value||0),oldPrice:Number($('oldPrice').value||0),category:$('category').value.trim(),image:$('image').value.trim(),quantity:$('quantity').value.trim(),flavor:$('flavor').value.trim(),description:$('description').value.trim(),updatedAt:firebase.firestore.FieldValue.serverTimestamp()};try{await db.collection('products').doc(id).set(data,{merge:true});say('Saqlandi!');clearForm();loadProducts()}catch(e){say('Saqlash xatosi: '+e.message)}};
+async function loadProducts(){$('products').textContent='Yuklanmoqda…';try{const snap=await db.collection('products').get();$('products').innerHTML='';if(snap.empty){$('products').textContent='Hozircha mahsulot yo‘q.';return}snap.forEach(doc=>{const p=doc.data(),d=document.createElement('div');d.className='item';const img=document.createElement('img');img.src=p.image||'';const title=document.createElement('b');title.textContent=p.name||doc.id;const info=document.createElement('div');info.className='small';info.textContent='ID: '+doc.id+' • $'+(p.price??0)+' • '+(p.category||'Kategoriya yo‘q');const edit=document.createElement('button');edit.className='secondary';edit.textContent='Tahrirlash';edit.onclick=()=>editProduct(doc.id,p);const del=document.createElement('button');del.className='danger';del.textContent='O‘chirish';del.onclick=()=>deleteProduct(doc.id);const a=document.createElement('div');a.className='actions';a.append(edit,del);d.append(img,title,info,a);$('products').append(d)})}catch(e){$('products').textContent='Yuklash xatosi: '+e.message}}
+function editProduct(id,p){editingId=id;$('docId').value=id;$('docId').disabled=true;$('name').value=p.name||'';$('price').value=p.price??'';$('oldPrice').value=p.oldPrice??'';$('category').value=p.category||'';$('image').value=p.image||'';$('imageFile').value='';if(p.image){$('imagePreview').src=p.image;$('imagePreview').classList.remove('hidden')}else{$('imagePreview').classList.add('hidden')}$('imageStatus').textContent=p.image?'Joriy rasm yuklangan. Yangi rasm tanlasangiz almashtiriladi.':'Rasm hali tanlanmagan.';$('quantity').value=p.quantity||'';$('flavor').value=p.flavor||'';$('description').value=p.description||'';$('formTitle').textContent='Mahsulotni tahrirlash';$('saveBtn').textContent='O‘zgarishni saqlash';window.scrollTo(0,0)}
+async function deleteProduct(id){if(!confirm(id+' mahsuloti o‘chirilsinmi?'))return;try{await db.collection('products').doc(id).delete();loadProducts()}catch(e){alert('O‘chirish xatosi: '+e.message)}}
+</script></body></html>
