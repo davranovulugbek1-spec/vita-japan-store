@@ -233,6 +233,15 @@ body{background:#fff1f7}
 #categorySection .detail .product-description-paragraph:last-child{
   margin-bottom:0;
 }
+
+/* Bir xil oval narx ko'rinishi: kategoriya/brend kartalari va ichki mahsulot oynasi */
+.horizontal-product-card .detail-price-pill{
+  width:100%; min-height:54px; box-sizing:border-box; display:flex; align-items:center;
+  justify-content:space-between; gap:12px; margin:16px 0; padding:8px 16px;
+  border:2px solid #e9bfd0; border-radius:999px; background:#fff;
+}
+.horizontal-product-card .detail-price-pill del{color:#999; font-size:18px; text-decoration:line-through;}
+.horizontal-product-card .detail-price-pill strong{margin-left:auto; color:#c0005a; font-size:25px; font-weight:800;}
 </style>
 </head>
 <body>
@@ -479,11 +488,14 @@ function openProduct(id){
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;');
-  const formattedDescription = cleanDescription
-    .split(/\n\s*\n/)
+  const paragraphSource = cleanDescription
+    .replace(/([!?])\s+(?=[A-ZА-ЯЎҚҒҲЁ🌸💎📦🇯🇵🍇✨])/g, '$1\n\n')
+    .replace(/\s+(?=Tarkibi:|📦|🇯🇵)/g, '\n\n');
+  const formattedDescription = paragraphSource
+    .split(/\n\s*\n|\n/)
     .map(paragraph => paragraph.trim())
     .filter(Boolean)
-    .map(paragraph => `<p class="product-description-paragraph">${escapeDescription(paragraph).replace(/\n/g, '<br>')}</p>`)
+    .map(paragraph => `<p class="product-description-paragraph">${escapeDescription(paragraph)}</p>`)
     .join('');
 
   document.getElementById('categorySection').innerHTML=`
@@ -594,8 +606,10 @@ function openCategory(index){
       <h3>${p.name || ''}</h3>
       <p>${p.quantity || ''}</p>
       <p>${p.flavor || ''}</p>
-      <p><del style="color:#999;">${p.oldPrice ? '$'+p.oldPrice : ''}</del>
-      <b style="color:#c0005a;font-size:21px;">$${p.price ?? 0}</b></p>
+      <div class="detail-price-pill">
+        ${p.oldPrice ? `<del>$${p.oldPrice}</del>` : '<span></span>'}
+        <strong>$${p.price ?? 0}</strong>
+      </div>
       <button class="cta" onclick="openProduct('${p.id}')">Mahsulotni ko‘rish →</button>
     </div>`).join('');
 
@@ -626,8 +640,10 @@ function openBrand(brandName){
       <h3>${p.name || ''}</h3>
       <p>${p.quantity || ''}</p>
       <p>${p.flavor || ''}</p>
-      <p><del style="color:#999;">${p.oldPrice ? '$'+p.oldPrice : ''}</del>
-      <b style="color:#c0005a;font-size:21px;">$${p.price ?? 0}</b></p>
+      <div class="detail-price-pill">
+        ${p.oldPrice ? `<del>$${p.oldPrice}</del>` : '<span></span>'}
+        <strong>$${p.price ?? 0}</strong>
+      </div>
       <button class="cta" onclick="openProduct('${p.id}')">Mahsulotni ko‘rish →</button>
     </div>`).join('');
 
