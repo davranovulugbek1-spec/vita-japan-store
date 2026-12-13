@@ -42,9 +42,9 @@ section{margin:0 14px 24px}
 .section-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
 .section-head h2{font-size:21px;margin:0}
 .brands{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
-.brand{background:#fff;border:1px solid #f2d7e3;border-radius:17px;height:140px;min-height:140px;padding:10px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 3px 8px #9a315010;overflow:hidden}
-.brand img{width:100%;height:55px;object-fit:contain;margin-bottom:6px}
-.brand small{font-size:12px;font-weight:750;margin-top:0;text-align:center;line-height:1.25}
+.brand{cursor:pointer;background:#fff;border:1px solid #f2d7e3;border-radius:17px;min-height:116px;padding:10px 5px;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 3px 9px #9a315010}
+.brand img{width:100%;height:62px;object-fit:contain}
+.brand small{font-size:12px;font-weight:750;margin-top:5px;text-align:center}
 .promo{margin:0 14px 24px;padding:19px;border-radius:22px;background:linear-gradient(110deg,#73094c,#d62d7c 60%,#ffc3d9);color:white;display:flex;align-items:center;justify-content:space-between;gap:10px;overflow:hidden}
 .promo h2{font-size:25px;line-height:1.1;margin:0 0 6px}
 .promo p{margin:0;font-size:14px}
@@ -152,21 +152,6 @@ body{background:#fff1f7}
 }
 
 
-/* Neat product detail typography and description blocks */
-.detail{padding:20px 18px}
-.detail > h2:first-of-type{font-size:27px;line-height:1.22;letter-spacing:-.35px;margin:8px 0 18px;color:#30242d;overflow-wrap:anywhere}
-.product-description{font-size:17px;line-height:1.62;color:#493640;margin:0 0 22px;overflow-wrap:anywhere}
-.product-description .description-line{display:block;margin:0 0 10px}
-.product-description .description-line:last-child{margin-bottom:0}
-.product-price-panel{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:22px 0 18px;padding:15px 16px;background:#fff0f6;border:1px solid #f2c6d9;border-radius:16px}
-.product-old-price{font-size:15px;color:#8b7882;margin:0}
-.product-current-price{font-size:31px;font-weight:850;color:#bd0759;line-height:1;margin:0;white-space:nowrap}
-.product-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.product-actions .cta{width:100%;text-align:center;padding:15px 18px;font-size:17px}
-.product-navigation{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
-.product-navigation .back{margin-top:0}
-@media(min-width:600px){.detail{padding:26px}.product-description{font-size:18px}}
-
 /* Product detail image gallery */
 .product-gallery{margin:0 0 18px}
 .product-gallery-main{width:100%;height:300px;background:#fff;border:1px solid #f2d7e3;border-radius:16px;overflow:hidden;display:flex;align-items:center;justify-content:center}
@@ -204,12 +189,12 @@ body{background:#fff1f7}
 <section id="brandSection">
 <div class="section-head"><h2 id="brandTitle">⭐ Mashhur brendlar</h2></div>
 <div class="brands">
-<div class="brand"><img src="9982848F-1800-4F4E-B962-0D2B02B2F94A.png" alt="UNIQLO"><small>UNIQLO</small></div>
-<div class="brand"><img src="IMG_8948.webp" alt="GU"><small>GU</small></div>
-<div class="brand"><img src="IMG_8962.webp" alt="GAP"><small>GAP</small></div>
-<div class="brand"><img src="IMG_8978.png" alt="Onitsuka Tiger"><small>ONITSUKA TIGER</small></div>
-<div class="brand"><img src="IMG_8994.png" alt="On Cloud"><small>ON CLOUD</small></div>
-<div class="brand"><img src="louis_vuitton.png.WEBP" alt="Louis Vuitton"><small>LOUIS VUITTON</small></div>
+<div class="brand" role="button" tabindex="0" onclick="openBrand('UNIQLO')"><img src="9982848F-1800-4F4E-B962-0D2B02B2F94A.png" alt="UNIQLO"><small>UNIQLO</small></div>
+<div class="brand" role="button" tabindex="0" onclick="openBrand('GU')"><img src="IMG_8948.webp" alt="GU"><small>GU</small></div>
+<div class="brand" role="button" tabindex="0" onclick="openBrand('GAP')"><img src="IMG_8962.webp" alt="GAP"><small>GAP</small></div>
+<div class="brand" role="button" tabindex="0" onclick="openBrand('ONITSUKA TIGER')"><img src="IMG_8978.png" alt="Onitsuka Tiger"><small>ONITSUKA TIGER</small></div>
+<div class="brand" role="button" tabindex="0" onclick="openBrand('ON CLOUD')"><img src="IMG_8994.png" alt="On Cloud"><small>ON CLOUD</small></div>
+<div class="brand" role="button" tabindex="0" onclick="openBrand('LOUIS VUITTON')"><img src="louis_vuitton.png.WEBP" alt="Louis Vuitton"><small>LOUIS VUITTON</small></div>
 </div>
 </section>
 
@@ -282,6 +267,8 @@ body{background:#fff1f7}
 
 <script>
 let currentLang='uz';
+let currentBrand=null;
+let currentCategoryIndex=null;
 
 const translations={
 uz:{
@@ -385,15 +372,6 @@ function changeQty(id, amount){
   openCart();
 }
 
-function formatProductDescription(value){
-  const text = String(value || '').trim();
-  if(!text) return '<span class="description-line">Mahsulot haqida ma’lumot tez orada qo‘shiladi.</span>';
-  const safe = text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
-  // Start a new line before visual markers commonly used in product descriptions.
-  const lines = safe.replace(/\s+(?=(?:✨|💎|🌸|🌿|🍇|📦|🇯🇵|💖|❤️|⭐|🧴|💊|☀️))/gu,'\n').split(/\n+/).map(line => line.trim()).filter(Boolean);
-  return lines.map(line => `<span class="description-line">${line}</span>`).join('');
-}
-
 function openProduct(id){
   const p = products.find(x => x.id === id);
   if(!p) return;
@@ -420,18 +398,13 @@ function openProduct(id){
       ${galleryImages.length > 1 ? `<div class="product-gallery-thumbs">${thumbnails}</div>` : ''}
     </div>
     <h2>${p.name}</h2>
-    <div class="product-description">${formatProductDescription(p.description)}</div>
-    <div class="product-price-panel">
-      <p class="product-old-price">Eski narxi: <del>$${p.oldPrice || ''}</del></p>
-      <p class="product-current-price">$${p.price}</p>
-    </div>
-    <div class="product-actions">
-      <button class="cta" onclick="addToCart('${p.id}')">🛒 Savatchaga qo‘shish</button>
-    </div>
-    <div class="product-navigation">
-      <button class="back" onclick="openCategory(5)">← Orqaga</button>
-      <button class="back" onclick="openCart()">🛒 Savatcha (${cart.reduce((s,p)=>s+p.qty,0)})</button>
-    </div>
+    <p>${p.description}</p>
+    <p>Eski narxi: <del>$${p.oldPrice}</del></p>
+    <h2 style="color:#c0005a;">$${p.price}</h2>
+    <button class="cta" onclick="addToCart('${p.id}')">🛒 Savatchaga qo‘shish</button>
+    <br><br>
+    <button class="back" onclick="returnToCollection()">← Orqaga</button>
+    <button class="back" onclick="openCart()">🛒 Savatcha (${cart.reduce((s,p)=>s+p.qty,0)})</button>
   </div>`;
   window.scrollTo(0,0);
 }
@@ -475,7 +448,7 @@ function openCart(){
       <h2 style="color:#c0005a;">Jami: $${total}</h2>
       <button class="cta" onclick="sendOrder()">Telegram orqali buyurtma →</button>
       <br><br>
-      <button class="back" onclick="openCategory(5)">← Orqaga</button>
+      <button class="back" onclick="returnToCollection()">← Orqaga</button>
     </div>`;
   window.scrollTo(0,0);
 }
@@ -501,6 +474,8 @@ function sendOrder(){
 
 
 function openCategory(index){
+  currentBrand=null;
+  currentCategoryIndex=index;
   history.pushState({}, '', '#category=' + index);
   document.getElementById('brandSection').style.display='none';
   document.querySelector('.promo').style.display='none';
@@ -538,6 +513,44 @@ function openCategory(index){
   window.scrollTo(0,0);
 }
 
+function openBrand(brandName){
+  currentBrand=brandName;
+  currentCategoryIndex=null;
+  history.pushState({}, '', '#brand=' + encodeURIComponent(brandName));
+  document.getElementById('brandSection').style.display='none';
+  document.querySelector('.promo').style.display='none';
+  document.querySelector('.hero').style.display='none';
+
+  const norm = s => (s || '').toString().trim().toLowerCase();
+  const matching = products.filter(p => norm(p.category) === norm(brandName));
+  const cards = matching.map(p => `
+    <div class="horizontal-product-card">
+      <img src="${p.image || ''}" alt="">
+      <h3>${p.name || ''}</h3>
+      <p>${p.quantity || ''}</p>
+      <p>${p.flavor || ''}</p>
+      <p><del style="color:#999;">${p.oldPrice ? '$'+p.oldPrice : ''}</del>
+      <b style="color:#c0005a;font-size:21px;">$${p.price ?? 0}</b></p>
+      <button class="cta" onclick="openProduct('${p.id}')">Mahsulotni ko‘rish →</button>
+    </div>`).join('');
+
+  document.getElementById('categorySection').innerHTML = `
+    <div class="detail">
+      <h2>${brandName}</h2>
+      <div class="horizontal-products">
+        ${cards || '<p>Bu brendda hozircha mahsulot yo‘q.</p>'}
+      </div>
+      <button class="back" onclick="goBack()">← Orqaga</button>
+    </div>`;
+  window.scrollTo(0,0);
+}
+
+function returnToCollection(){
+  if(currentBrand){ openBrand(currentBrand); }
+  else if(currentCategoryIndex !== null){ openCategory(currentCategoryIndex); }
+  else { goBack(); }
+}
+
 const originalCategories=document.getElementById('categories').innerHTML;
 
 function goBack(){
@@ -554,9 +567,6 @@ function goBack(){
     <div class="categories" id="categories">${originalCategories}</div>`;
   setLang(currentLang);
 }
-
-// Har safar sahifa yangilanganda bosh oynani ochish uchun eski hashni tozalaymiz.
-history.replaceState({}, '', location.pathname + location.search);
 
 setLang('uz');
 </script>
@@ -594,7 +604,11 @@ setLang('uz');
     });
     products.splice(0, products.length, ...liveProducts);
 
-    // Firebase mahsulotlari yangilanganda sahifa o‘z-o‘zidan kategoriyaga o‘tmaydi.
+    // If a category is already open, refresh it immediately with Firebase data.
+    const match = location.hash.match(/category=(\d+)/);
+    const brandMatch = location.hash.match(/brand=([^&]+)/);
+    if (match) openCategory(Number(match[1]));
+    else if (brandMatch) openBrand(decodeURIComponent(brandMatch[1]));
   }
 
   storeDb.collection('products').onSnapshot(showLiveProducts, error => {
