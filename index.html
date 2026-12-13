@@ -60,7 +60,7 @@ section{margin:0 14px 24px}
 .horizontal-products{
   display:flex;
   align-items:stretch;
-  gap:14px;
+  gap:12px;
   overflow-x:auto;
   overflow-y:hidden;
   padding:4px 2px 14px;
@@ -68,61 +68,67 @@ section{margin:0 14px 24px}
   -webkit-overflow-scrolling:touch;
 }
 .horizontal-product-card{
-  flex:0 0 72%;
-  width:72%;
+  flex:0 0 78%;
+  width:78%;
   max-width:290px;
   min-width:0;
-  min-height:500px;
+  min-height:0;
   display:flex;
   flex-direction:column;
   align-items:stretch;
   overflow:hidden;
   background:#fff;
-  border:1px solid #f2d7e3;
-  border-radius:16px;
-  padding:9px;
+  border:1px solid #f2c6d9;
+  border-radius:20px;
+  padding:12px;
+  box-shadow:0 4px 14px #9a315014;
   scroll-snap-align:start;
 }
 .horizontal-product-card img{
   display:block;
   width:100%;
-  height:190px;
-  max-height:190px;
+  height:185px;
   object-fit:contain;
-  flex:0 0 190px;
+  flex:0 0 185px;
+  background:#fff;
+  border-radius:13px;
+  padding:5px;
 }
 .horizontal-product-card h3{
-  min-height:2em;
-  margin:10px 0;
+  min-height:52px;
+  margin:12px 0 7px;
+  color:#a20a50;
+  font-size:19px;
+  line-height:1.3;
   overflow-wrap:anywhere;
 }
 .horizontal-product-card p{
   overflow-wrap:anywhere;
-  margin:5px 0 7px;
+  margin:4px 0;
+  line-height:1.4;
+  font-size:15px;
 }
 .horizontal-product-card p:nth-of-type(1),
 .horizontal-product-card p:nth-of-type(2){
-  min-height:1.5em;
+  min-height:0;
 }
 .horizontal-product-card p:nth-of-type(3){
-  flex:0 0 auto;
-}
-.horizontal-product-card p:nth-of-type(4){
-  margin-top:auto;
-  min-height:38px;
+  margin:12px 0 14px;
+  padding-top:8px;
+  border-top:1px solid #f6dce7;
 }
 .horizontal-product-card .cta{
   display:block;
   width:100%;
-  max-width:100%;
-  min-height:52px;
+  min-height:48px;
   margin-top:auto;
-  padding:12px 10px;
+  padding:11px 8px;
   text-align:center;
   white-space:normal;
   overflow-wrap:anywhere;
   box-sizing:border-box;
   font-size:15px;
+  border-radius:18px;
 }
 .horizontal-products::-webkit-scrollbar{height:5px}
 .horizontal-products::-webkit-scrollbar-thumb{background:#efbfd2;border-radius:8px}
@@ -493,7 +499,7 @@ function openCategory(index){
 
   const cards = matching.map(p => `
     <div class="horizontal-product-card">
-      <img src="${p.image || ''}" alt="" style="width:100%;height:190px;max-height:190px;object-fit:contain;">
+      <img src="${p.image || ''}" alt="${p.name || ''}">
       <h3>${p.name || ''}</h3>
       <p>${p.quantity || ''}</p>
       <p>${p.flavor || ''}</p>
@@ -525,7 +531,7 @@ function openBrand(brandName){
   const matching = products.filter(p => norm(p.category) === norm(brandName));
   const cards = matching.map(p => `
     <div class="horizontal-product-card">
-      <img src="${p.image || ''}" alt="">
+      <img src="${p.image || ''}" alt="${p.name || ''}">
       <h3>${p.name || ''}</h3>
       <p>${p.quantity || ''}</p>
       <p>${p.flavor || ''}</p>
