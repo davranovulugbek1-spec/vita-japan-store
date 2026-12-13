@@ -42,7 +42,7 @@ section{margin:0 14px 24px}
 .section-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
 .section-head h2{font-size:21px;margin:0}
 .brands{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
-.brand{cursor:pointer;background:#fff;border:1px solid #f2d7e3;border-radius:17px;min-height:116px;padding:10px 5px;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 3px 9px #9a315010}
+.brand{background:#fff;border:1px solid #f2d7e3;border-radius:17px;min-height:116px;padding:10px 5px;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 3px 9px #9a315010}
 .brand img{width:100%;height:62px;object-fit:contain}
 .brand small{font-size:12px;font-weight:750;margin-top:5px;text-align:center}
 .promo{margin:0 14px 24px;padding:19px;border-radius:22px;background:linear-gradient(110deg,#73094c,#d62d7c 60%,#ffc3d9);color:white;display:flex;align-items:center;justify-content:space-between;gap:10px;overflow:hidden}
@@ -55,110 +55,95 @@ section{margin:0 14px 24px}
 .category img{width:100%;height:55px;object-fit:contain;margin-bottom:6px}
 .detail{background:white;border:1px solid #f2d7e3;border-radius:18px;padding:18px}
 .detail h3{margin-top:0;color:#a20a50}
-
-.detail-price-pill{
-  width:100%;
-  min-height:58px;
-  box-sizing:border-box;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
-  margin:20px 0;
-  padding:9px 20px;
-  border:2px solid #e9bfd0;
-  border-radius:999px;
-  background:#fff;
-}
-.detail-price-pill del{
-  color:#999;
-  font-size:20px;
-  text-decoration:line-through;
-}
-.detail-price-pill strong{
-  margin-left:auto;
-  color:#c0005a;
-  font-size:28px;
-  font-weight:800;
-}
-
 .back{border:0;border-radius:20px;background:#bd0759;color:white;padding:10px 16px;font-weight:700;margin-top:12px}
 
+
 .horizontal-products{
-  display:flex;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
   align-items:stretch;
-  gap:12px;
-  overflow-x:auto;
-  overflow-y:hidden;
-  padding:4px 2px 14px;
-  scroll-snap-type:x mandatory;
-  -webkit-overflow-scrolling:touch;
+  padding:4px 0 12px;
 }
 .horizontal-product-card{
-  flex:0 0 78%;
-  width:78%;
-  max-width:290px;
   min-width:0;
-  min-height:0;
   display:flex;
   flex-direction:column;
   align-items:stretch;
   overflow:hidden;
-  background:#fff;
-  border:1px solid #f2c6d9;
-  border-radius:20px;
-  padding:12px;
-  box-shadow:0 4px 14px #9a315014;
-  scroll-snap-align:start;
+  background:#fffafd;
+  border:1px solid #f0c9da;
+  border-radius:16px;
+  padding:9px;
+  box-shadow:0 3px 9px #9a315010;
 }
 .horizontal-product-card img{
   display:block;
   width:100%;
-  height:185px;
+  height:112px;
+  max-height:112px;
   object-fit:contain;
-  flex:0 0 185px;
+  flex:0 0 112px;
   background:#fff;
-  border-radius:13px;
-  padding:5px;
+  border-radius:10px;
 }
 .horizontal-product-card h3{
-  min-height:52px;
-  margin:12px 0 7px;
+  min-height:2.5em;
+  margin:8px 0 5px;
   color:#a20a50;
-  font-size:19px;
-  line-height:1.3;
+  font-size:14px;
+  line-height:1.25;
   overflow-wrap:anywhere;
 }
 .horizontal-product-card p{
   overflow-wrap:anywhere;
-  margin:4px 0;
-  line-height:1.4;
-  font-size:15px;
+  margin:3px 0 5px;
+  font-size:12px;
+  line-height:1.35;
 }
-.horizontal-product-card p:nth-of-type(1),
-.horizontal-product-card p:nth-of-type(2){
-  min-height:0;
+.horizontal-product-card .product-description{
+  min-height:3.9em;
 }
-.horizontal-product-card p:nth-of-type(3){
-  margin:12px 0 14px;
-  padding-top:8px;
-  border-top:1px solid #f6dce7;
+.horizontal-product-card .product-price{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  min-height:42px;
+  margin:8px 0;
+  padding:5px 8px;
+  border:2px solid #e6a9c2;
+  border-radius:999px;
+  color:#c0005a;
+  font-size:20px;
+  font-weight:850;
+  background:#fff;
+}
+.horizontal-product-card .product-price del{
+  margin-right:7px;
+  color:#999;
+  font-size:12px;
+  font-weight:500;
 }
 .horizontal-product-card .cta{
   display:block;
   width:100%;
-  min-height:48px;
+  min-height:42px;
   margin-top:auto;
-  padding:11px 8px;
+  padding:10px 6px;
   text-align:center;
+  font-size:12px;
+  line-height:1.25;
   white-space:normal;
   overflow-wrap:anywhere;
-  box-sizing:border-box;
-  font-size:15px;
-  border-radius:18px;
 }
-.horizontal-products::-webkit-scrollbar{height:5px}
-.horizontal-products::-webkit-scrollbar-thumb{background:#efbfd2;border-radius:8px}
+.product-group-title{
+  margin:18px 0 9px;
+  color:#920b48;
+  font-size:20px;
+  line-height:1.2;
+}
+.product-group-title:first-child{margin-top:0}
 footer{text-align:center;background:#ffedf4;color:#8d5570;padding:23px 12px;border-radius:25px 25px 0 0;margin-top:28px}
 footer a{color:#b20b58;font-weight:700}
 @media(min-width:600px){
@@ -194,89 +179,6 @@ body{background:#fff1f7}
 .product-gallery-thumb.active{border:2px solid #bd0759}
 .product-gallery-thumb img{display:block;width:100%;height:100%;object-fit:contain}
 
-#categorySection .detail .detail-price-pill{
-  width:100% !important;
-  min-height:58px !important;
-  box-sizing:border-box !important;
-  display:flex !important;
-  align-items:center !important;
-  justify-content:space-between !important;
-  gap:12px !important;
-  margin:20px 0 !important;
-  padding:9px 20px !important;
-  border:2px solid #e9bfd0 !important;
-  border-radius:999px !important;
-  background:#fff !important;
-}
-#categorySection .detail .detail-price-pill del{
-  color:#999 !important;
-  font-size:20px !important;
-  text-decoration:line-through !important;
-}
-#categorySection .detail .detail-price-pill strong{
-  margin-left:auto !important;
-  color:#c0005a !important;
-  font-size:28px !important;
-  font-weight:800 !important;
-}
-#categorySection .detail .product-description{
-  margin:14px 0 18px;
-  color:#302630;
-  font-size:18px;
-  line-height:1.65;
-  overflow-wrap:anywhere;
-}
-#categorySection .detail .product-description-paragraph{
-  margin:0 0 14px;
-  padding:0;
-}
-#categorySection .detail .product-description-paragraph:last-child{
-  margin-bottom:0;
-}
-
-/* Bir xil oval narx ko'rinishi: kategoriya/brend kartalari va ichki mahsulot oynasi */
-.horizontal-product-card .detail-price-pill{
-  width:100%; min-height:54px; box-sizing:border-box; display:flex; align-items:center;
-  justify-content:space-between; gap:12px; margin:16px 0; padding:8px 16px;
-  border:2px solid #e9bfd0; border-radius:999px; background:#fff;
-}
-.horizontal-product-card .detail-price-pill del{color:#999; font-size:18px; text-decoration:line-through;}
-.horizontal-product-card .detail-price-pill strong{margin-left:auto; color:#c0005a; font-size:25px; font-weight:800;}
-
-
-/* KATEGORIYA VA BREND KARTALARIDA NARX OVALI */
-#categorySection .horizontal-products .horizontal-product-card .detail-price-pill{
-  width:100% !important;
-  min-width:0 !important;
-  min-height:58px !important;
-  box-sizing:border-box !important;
-  display:flex !important;
-  flex-direction:row !important;
-  align-items:center !important;
-  justify-content:space-between !important;
-  gap:10px !important;
-  margin:18px 0 16px !important;
-  padding:8px 14px !important;
-  border:2px solid #e9bfd0 !important;
-  border-radius:999px !important;
-  background:#fff !important;
-}
-#categorySection .horizontal-products .horizontal-product-card .detail-price-pill del{
-  display:inline-block !important;
-  color:#999 !important;
-  font-size:18px !important;
-  white-space:nowrap !important;
-  text-decoration:line-through !important;
-}
-#categorySection .horizontal-products .horizontal-product-card .detail-price-pill strong{
-  display:inline-block !important;
-  margin-left:auto !important;
-  color:#c0005a !important;
-  font-size:25px !important;
-  font-weight:800 !important;
-  white-space:nowrap !important;
-}
-
 </style>
 </head>
 <body>
@@ -305,12 +207,12 @@ body{background:#fff1f7}
 <section id="brandSection">
 <div class="section-head"><h2 id="brandTitle">⭐ Mashhur brendlar</h2></div>
 <div class="brands">
-<div class="brand" role="button" tabindex="0" onclick="openBrand('UNIQLO')"><img src="9982848F-1800-4F4E-B962-0D2B02B2F94A.png" alt="UNIQLO"><small>UNIQLO</small></div>
-<div class="brand" role="button" tabindex="0" onclick="openBrand('GU')"><img src="IMG_8948.webp" alt="GU"><small>GU</small></div>
-<div class="brand" role="button" tabindex="0" onclick="openBrand('GAP')"><img src="IMG_8962.webp" alt="GAP"><small>GAP</small></div>
-<div class="brand" role="button" tabindex="0" onclick="openBrand('ONITSUKA TIGER')"><img src="IMG_8978.png" alt="Onitsuka Tiger"><small>ONITSUKA TIGER</small></div>
-<div class="brand" role="button" tabindex="0" onclick="openBrand('ON CLOUD')"><img src="IMG_8994.png" alt="On Cloud"><small>ON CLOUD</small></div>
-<div class="brand" role="button" tabindex="0" onclick="openBrand('LOUIS VUITTON')"><img src="louis_vuitton.png.WEBP" alt="Louis Vuitton"><small>LOUIS VUITTON</small></div>
+<div class="brand"><img src="9982848F-1800-4F4E-B962-0D2B02B2F94A.png" alt="UNIQLO"><small>UNIQLO</small></div>
+<div class="brand"><img src="IMG_8948.webp" alt="GU"><small>GU</small></div>
+<div class="brand"><img src="IMG_8962.webp" alt="GAP"><small>GAP</small></div>
+<div class="brand"><img src="IMG_8978.png" alt="Onitsuka Tiger"><small>ONITSUKA TIGER</small></div>
+<div class="brand"><img src="IMG_8994.png" alt="On Cloud"><small>ON CLOUD</small></div>
+<div class="brand"><img src="louis_vuitton.png.WEBP" alt="Louis Vuitton"><small>LOUIS VUITTON</small></div>
 </div>
 </section>
 
@@ -383,8 +285,6 @@ body{background:#fff1f7}
 
 <script>
 let currentLang='uz';
-let currentBrand=null;
-let currentCategoryIndex=null;
 
 const translations={
 uz:{
@@ -507,32 +407,6 @@ function openProduct(id){
     `<button class="product-gallery-thumb ${i === 0 ? 'active' : ''}" type="button" onclick="showProductImage(${i})" aria-label="${i+1}-rasm"><img src="${src}" alt="${p.name} ${i+1}"></button>`
   ).join('');
 
-  // Agar eski narx tavsif matniga yozilgan bo'lsa, uni narx ovaliga ko'chiramiz.
-  const originalDescription = String(p.description || '');
-  const oldPriceMatch = originalDescription.match(/(?:Eski\s*narxi|Old\s*price)\s*:?\s*\$?\s*([0-9]+(?:[.,][0-9]+)?)/i);
-  const displayOldPrice = p.oldPrice || (oldPriceMatch ? oldPriceMatch[1].replace(',', '.') : '');
-  const cleanDescription = originalDescription
-    .replace(/<br\s*\/?>/gi, '\n')
-    .replace(/(?:^|\n)\s*(?:Eski\s*narxi|Old\s*price)\s*:?\s*\$?\s*[0-9]+(?:[.,][0-9]+)?\s*/gi, '')
-    .trim();
-
-  // Admin paneldagi yangi qator va bo'sh qatorlarni mahsulot oynasida abzas qilib ko'rsatamiz.
-  const escapeDescription = value => value
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;');
-  const paragraphSource = cleanDescription
-    .replace(/([!?])\s+(?=[A-ZА-ЯЎҚҒҲЁ🌸💎📦🇯🇵🍇✨])/g, '$1\n\n')
-    .replace(/\s+(?=Tarkibi:|📦|🇯🇵)/g, '\n\n');
-  const formattedDescription = paragraphSource
-    .split(/\n\s*\n|\n/)
-    .map(paragraph => paragraph.trim())
-    .filter(Boolean)
-    .map(paragraph => `<p class="product-description-paragraph">${escapeDescription(paragraph)}</p>`)
-    .join('');
-
   document.getElementById('categorySection').innerHTML=`
   <div class="detail">
     <div class="product-gallery">
@@ -540,14 +414,12 @@ function openProduct(id){
       ${galleryImages.length > 1 ? `<div class="product-gallery-thumbs">${thumbnails}</div>` : ''}
     </div>
     <h2>${p.name}</h2>
-    <div class="product-description">${formattedDescription}</div>
-    <div class="detail-price-pill">
-      ${displayOldPrice ? `<del>$${displayOldPrice}</del>` : '<span></span>'}
-      <strong>$${p.price ?? 0}</strong>
-    </div>
+    <p>${p.description}</p>
+    <p>Eski narxi: <del>$${p.oldPrice}</del></p>
+    <h2 style="color:#c0005a;">$${p.price}</h2>
     <button class="cta" onclick="addToCart('${p.id}')">🛒 Savatchaga qo‘shish</button>
     <br><br>
-    <button class="back" onclick="returnToCollection()">← Orqaga</button>
+    <button class="back" onclick="openCategory(5)">← Orqaga</button>
     <button class="back" onclick="openCart()">🛒 Savatcha (${cart.reduce((s,p)=>s+p.qty,0)})</button>
   </div>`;
   window.scrollTo(0,0);
@@ -592,7 +464,7 @@ function openCart(){
       <h2 style="color:#c0005a;">Jami: $${total}</h2>
       <button class="cta" onclick="sendOrder()">Telegram orqali buyurtma →</button>
       <br><br>
-      <button class="back" onclick="returnToCollection()">← Orqaga</button>
+      <button class="back" onclick="openCategory(5)">← Orqaga</button>
     </div>`;
   window.scrollTo(0,0);
 }
@@ -618,8 +490,6 @@ function sendOrder(){
 
 
 function openCategory(index){
-  currentBrand=null;
-  currentCategoryIndex=index;
   history.pushState({}, '', '#category=' + index);
   document.getElementById('brandSection').style.display='none';
   document.querySelector('.promo').style.display='none';
@@ -629,74 +499,72 @@ function openCategory(index){
   const categoryEl = document.querySelectorAll('#categories .category')[index];
   const visibleName = categoryEl?.querySelector('span')?.textContent?.trim() || categoryName;
   const norm = s => (s || '').toString().trim().toLowerCase();
+
   const matching = products.filter(p =>
     norm(p.category) === norm(categoryName) ||
     norm(p.category) === norm(visibleName) ||
-    (index === 5 && (!p.category || norm(p.category) === 'vitaminlar va kollagen'))
+    (index === 5 && (
+      !p.category ||
+      norm(p.category) === 'vitaminlar va kollagen' ||
+      norm(p.category) === 'витамины и коллаген'
+    ))
   );
 
-  const cards = matching.map(p => `
-    <div class="horizontal-product-card">
-      <img src="${p.image || ''}" alt="${p.name || ''}">
-      <h3>${p.name || ''}</h3>
-      <p>${p.quantity || ''}</p>
-      <p>${p.flavor || ''}</p>
-      <div class="detail-price-pill">
-        ${p.oldPrice ? `<del>$${p.oldPrice}</del>` : '<span></span>'}
-        <strong>$${p.price ?? 0}</strong>
+  // Sub-bo‘limni mahsulotning category/subcategory/type maydonidan aniqlaymiz.
+  // Agar bu maydon bo‘lmasa, mahsulot nomi va tavsifidagi so‘zlarga qaraymiz.
+  function productGroup(p){
+    const explicit = norm(p.subcategory || p.group || p.type || p.category);
+    const words = norm((p.name || '') + ' ' + (p.description || '') + ' ' + (p.flavor || ''));
+    if (/(vitamin|витамин|dha|omega|мультивитамин)/i.test(explicit) ||
+        /(vitamin|витамин|dha|omega|мультивитамин)/i.test(words)) return 'vitamins';
+    if (/(collagen|kollagen|коллаген)/i.test(explicit) ||
+        /(collagen|kollagen|коллаген)/i.test(words)) return 'collagen';
+    return 'collagen';
+  }
+
+  function renderProductCards(list){
+    return list.map(p => `
+      <div class="horizontal-product-card">
+        <img src="${p.image || ''}" alt="${p.name || ''}">
+        <h3>${p.name || ''}</h3>
+        ${p.quantity ? `<p><b>${p.quantity}</b></p>` : ''}
+        ${(p.flavor || p.description) ? `<p class="product-description">${p.flavor || p.description || ''}</p>` : ''}
+        <div class="product-price">
+          ${p.oldPrice ? `<del>$${p.oldPrice}</del>` : ''}
+          <span>$${p.price ?? 0}</span>
+        </div>
+        <button class="cta" onclick="openProduct('${p.id}')">Mahsulotni ko‘rish →</button>
+      </div>`).join('');
+  }
+
+  let productsContent = '';
+  if(index === 5){
+    const collagenProducts = matching.filter(p => productGroup(p) === 'collagen');
+    const vitaminProducts = matching.filter(p => productGroup(p) === 'vitamins');
+
+    productsContent = `
+      <h3 class="product-group-title">🌸 Kollagen</h3>
+      <div class="horizontal-products">
+        ${renderProductCards(collagenProducts) || '<p>Hozircha kollagen mahsuloti yo‘q.</p>'}
       </div>
-      <button class="cta" onclick="openProduct('${p.id}')">Mahsulotni ko‘rish →</button>
-    </div>`).join('');
+      <h3 class="product-group-title">💊 Vitaminlar</h3>
+      <div class="horizontal-products">
+        ${renderProductCards(vitaminProducts) || '<p>Hozircha vitamin mahsuloti yo‘q.</p>'}
+      </div>`;
+  } else {
+    productsContent = `
+      <div class="horizontal-products">
+        ${renderProductCards(matching) || '<p>Bu kategoriyada hozircha mahsulot yo‘q.</p>'}
+      </div>`;
+  }
 
   document.getElementById('categorySection').innerHTML = `
     <div class="detail">
       <h2>${visibleName}</h2>
-      <div class="horizontal-products">
-        ${cards || '<p>Bu kategoriyada hozircha mahsulot yo‘q.</p>'}
-      </div>
+      ${productsContent}
       <button class="back" onclick="goBack()">← Orqaga</button>
     </div>`;
   window.scrollTo(0,0);
-}
-
-function openBrand(brandName){
-  currentBrand=brandName;
-  currentCategoryIndex=null;
-  history.pushState({}, '', '#brand=' + encodeURIComponent(brandName));
-  document.getElementById('brandSection').style.display='none';
-  document.querySelector('.promo').style.display='none';
-  document.querySelector('.hero').style.display='none';
-
-  const norm = s => (s || '').toString().trim().toLowerCase();
-  const matching = products.filter(p => norm(p.category) === norm(brandName));
-  const cards = matching.map(p => `
-    <div class="horizontal-product-card">
-      <img src="${p.image || ''}" alt="${p.name || ''}">
-      <h3>${p.name || ''}</h3>
-      <p>${p.quantity || ''}</p>
-      <p>${p.flavor || ''}</p>
-      <div class="detail-price-pill">
-        ${p.oldPrice ? `<del>$${p.oldPrice}</del>` : '<span></span>'}
-        <strong>$${p.price ?? 0}</strong>
-      </div>
-      <button class="cta" onclick="openProduct('${p.id}')">Mahsulotni ko‘rish →</button>
-    </div>`).join('');
-
-  document.getElementById('categorySection').innerHTML = `
-    <div class="detail">
-      <h2>${brandName}</h2>
-      <div class="horizontal-products">
-        ${cards || '<p>Bu brendda hozircha mahsulot yo‘q.</p>'}
-      </div>
-      <button class="back" onclick="goBack()">← Orqaga</button>
-    </div>`;
-  window.scrollTo(0,0);
-}
-
-function returnToCollection(){
-  if(currentBrand){ openBrand(currentBrand); }
-  else if(currentCategoryIndex !== null){ openCategory(currentCategoryIndex); }
-  else { goBack(); }
 }
 
 const originalCategories=document.getElementById('categories').innerHTML;
@@ -754,9 +622,7 @@ setLang('uz');
 
     // If a category is already open, refresh it immediately with Firebase data.
     const match = location.hash.match(/category=(\d+)/);
-    const brandMatch = location.hash.match(/brand=([^&]+)/);
     if (match) openCategory(Number(match[1]));
-    else if (brandMatch) openBrand(decodeURIComponent(brandMatch[1]));
   }
 
   storeDb.collection('products').onSnapshot(showLiveProducts, error => {
