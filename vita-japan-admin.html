@@ -17,7 +17,24 @@
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script>
 const firebaseConfig={apiKey:"AIzaSyDD77VtKwXkNhdt2Tf9MS2MR7l-8AuaaEw",authDomain:"vitajapan.firebaseapp.com",projectId:"vitajapan",storageBucket:"vitajapan.firebasestorage.app",messagingSenderId:"430885075432",appId:"1:430885075432:web:378edee29cc4eaa8568c5d",measurementId:"G-J80S8FLT8K"};
-firebase.initializeApp(firebaseConfig);const auth=firebase.auth(),db=firebase.firestore(),$=id=>document.getElementById(id);let editingId=null, selectedImages=[], existingImages=[];
+const $=id=>document.getElementById(id);
+let auth=null,db=null,editingId=null,selectedImages=[],existingImages=[];
+function loginMessage(t){const el=$('loginMsg');if(el)el.textContent=t}
+window.addEventListener('error',e=>loginMessage('JavaScript xatosi: '+(e.message||'Noma’lum xato')));
+window.addEventListener('unhandledrejection',e=>loginMessage('Xatolik: '+(e.reason?.message||e.reason||'Noma’lum xato')));
+$('loginBtn').addEventListener('click',async()=>{
+  loginMessage('Tekshirilmoqda…');
+  if(!window.firebase || !auth){loginMessage('Firebase yuklanmadi. Internetni tekshirib, sahifani qayta oching.');return}
+  const email=$('email').value.trim(),password=$('password').value;
+  if(!email||!password){loginMessage('Email va parolni kiriting.');return}
+  try{await auth.signInWithEmailAndPassword(email,password);$('password').value='';loginMessage('Kirish muvaffaqiyatli.')}
+  catch(e){loginMessage('Kirish xatosi: '+(e.message||e))}
+});
+try{
+  if(!window.firebase || !firebase.initializeApp || !firebase.auth || !firebase.firestore) throw new Error('Firebase kutubxonalari yuklanmadi. Internet yoki Safari sozlamalarini tekshiring.');
+  if(!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+  auth=firebase.auth();db=firebase.firestore();
+}catch(e){loginMessage('Firebase ishga tushmadi: '+e.message)}
 function say(t){$('status').textContent=t}
 function clearForm(){editingId=null;selectedImages=[];existingImages=[];['docId','name','price','oldPrice','category','image','quantity','flavor','description','imageFile'].forEach(x=>$(x).value='');renderImagePreviews();$('imageStatus').textContent='1–4 ta rasm tanlang. Rasmlar avtomatik siqilib mahsulotga biriktiriladi.';$('docId').disabled=false;$('formTitle').textContent='Yangi mahsulot qo‘shish';$('saveBtn').textContent='Saqlash';say('')}
 function compressImage(file){
@@ -77,8 +94,8 @@ $('imageFile').onchange=async()=>{
   $('imageStatus').textContent=`${existingImages.length+selectedImages.length} ta rasm tayyor. Endi Saqlash tugmasini bosing.`;
  }catch(e){$('imageStatus').textContent=e.message;$('imageFile').value=''}
 };
-$('loginBtn').onclick=async()=>{ $('loginMsg').textContent='Tekshirilmoqda…';try{await auth.signInWithEmailAndPassword($('email').value.trim(),$('password').value);$('password').value=''}catch(e){$('loginMsg').textContent='Kirish xatosi: '+e.message}};
-$('logout').onclick=()=>auth.signOut();auth.onAuthStateChanged(user=>{$('login').classList.toggle('hidden',!!user);$('panel').classList.toggle('hidden',!user);$('logout').classList.toggle('hidden',!user);if(user)loadProducts()});
+$('logout').onclick=()=>{if(auth)auth.signOut()};
+if(auth)auth.onAuthStateChanged(user=>{$('login').classList.toggle('hidden',!!user);$('panel').classList.toggle('hidden',!user);$('logout').classList.toggle('hidden',!user);if(user)loadProducts()});
 $('clearBtn').onclick=clearForm;
 $('saveBtn').onclick=async()=>{
  const id=editingId||$('docId').value.trim();
@@ -98,4 +115,4 @@ function editProduct(id,p){
  $('quantity').value=p.quantity||'';$('flavor').value=p.flavor||'';$('description').value=p.description||'';$('formTitle').textContent='Mahsulotni tahrirlash';$('saveBtn').textContent='O‘zgarishni saqlash';window.scrollTo(0,0)
 }
 async function deleteProduct(id){if(!confirm(id+' mahsuloti o‘chirilsinmi?'))return;try{await db.collection('products').doc(id).delete();loadProducts()}catch(e){alert('O‘chirish xatosi: '+e.message)}}
-
+</script></body></html>
