@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="uz">
 <head>
@@ -55,7 +54,14 @@ section{margin:0 14px 24px}
 .category .pic{font-size:31px;margin-bottom:7px}
 .category img{width:100%;height:55px;object-fit:contain;margin-bottom:6px}
 .detail{background:white;border:1px solid #f2d7e3;border-radius:18px;padding:18px}
-.detail h3{margin-top:0;color:#a20a50}
+.detail h3{margin:0 0 10px;color:#a20a50;font-size:17px;line-height:1.4}
+.detail .info-section{margin:20px 0 0;padding:15px;background:#fff8fb;border:1px solid #f5dce7;border-radius:14px}
+.detail .info-content{font-size:15px;line-height:1.8;color:#40333b;overflow-wrap:anywhere}
+.detail .info-content p{margin:0 0 12px;white-space:pre-line}
+.detail .info-content p:last-child{margin-bottom:0}
+.detail .info-content ul{margin:0;padding-left:21px}
+.detail .info-content li{padding-left:3px;margin:0 0 8px;line-height:1.7}
+.detail .info-content li:last-child{margin-bottom:0}
 .back{border:0;border-radius:20px;background:#bd0759;color:white;padding:10px 16px;font-weight:700;margin-top:12px}
 
 .horizontal-products{
@@ -73,7 +79,7 @@ section{margin:0 14px 24px}
   width:72%;
   max-width:290px;
   min-width:0;
-  min-height:500px;
+  min-height:0;
   display:flex;
   flex-direction:column;
   align-items:stretch;
@@ -81,42 +87,40 @@ section{margin:0 14px 24px}
   background:#fff;
   border:1px solid #f2d7e3;
   border-radius:16px;
-  padding:9px;
+  padding:11px;
   scroll-snap-align:start;
 }
 .horizontal-product-card img{
   display:block;
   width:100%;
-  height:190px;
-  max-height:190px;
+  height:125px;
+  max-height:125px;
   object-fit:contain;
-  flex:0 0 190px;
+  flex:0 0 125px;
 }
 .horizontal-product-card h3{
-  min-height:2em;
-  margin:10px 0;
+  min-height:0;
+  margin:8px 0;
+  font-size:15px;
   overflow-wrap:anywhere;
 }
 .horizontal-product-card p{
   overflow-wrap:anywhere;
-  margin:5px 0 7px;
+  margin:5px 0 8px;
+  font-size:13px;
 }
 .horizontal-product-card p:nth-of-type(1),
 .horizontal-product-card p:nth-of-type(2){
-  min-height:1.5em;
+  min-height:0;
 }
 .horizontal-product-card p:nth-of-type(3){
-  flex:0 0 auto;
-}
-.horizontal-product-card p:nth-of-type(4){
-  margin-top:auto;
-  min-height:38px;
+  flex:1 1 auto;
 }
 .horizontal-product-card .cta{
   display:block;
   width:100%;
   max-width:100%;
-  min-height:52px;
+  min-height:42px;
   margin-top:auto;
   padding:12px 10px;
   text-align:center;
@@ -151,16 +155,6 @@ body{background:#fff1f7}
   background-repeat:repeat;
   border-color:#edc3d5;
 }
-
-
-/* Product detail image gallery */
-.product-gallery{margin:0 0 18px}
-.product-gallery-main{width:100%;height:300px;background:#fff;border:1px solid #f2d7e3;border-radius:16px;overflow:hidden;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-.product-gallery-main::-webkit-scrollbar{display:none}
-.product-gallery-main img{flex:0 0 100%;width:100%;height:300px;object-fit:contain;scroll-snap-align:center;padding:8px}
-.product-gallery-thumbs{display:flex;gap:9px;overflow-x:auto;padding:10px 2px 3px;scrollbar-width:thin}
-.product-gallery-thumbs button{flex:0 0 66px;width:66px;height:66px;border:1px solid #edc3d5;border-radius:10px;background:#fff;padding:4px;overflow:hidden}
-.product-gallery-thumbs img{width:100%;height:100%;object-fit:contain}
 
 </style>
 </head>
@@ -336,12 +330,12 @@ const products = [
     id: 'collagen-c-jelly',
     name: 'Earth Pharmaceutical Collagen C Jelly',
     image: 'collagen_c_jelly.jpeg.PNG',
-    images: ['collagen_c_jelly.jpeg.PNG'],
     price: 18,
     oldPrice: 22,
     quantity: '31 dona • 10 g',
     flavor: 'Rezavor mevalar ta’mi',
-    description: 'Collagen C Jelly — jele shaklidagi kollagen mahsuloti.'
+    description: 'Collagen C Jelly — jele shaklidagi kollagen mahsuloti.',
+    features: [], benefits: [], ingredients: '', usage: '', suitableFor: '', country: 'Yaponiya', extraInfo: '', extraImages: []
   }
 ];
 
@@ -371,44 +365,92 @@ function changeQty(id, amount){
   openCart();
 }
 
+function escapeDetailText(value){
+  return String(value ?? '').replace(/[&<>"']/g, char => ({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  }[char]));
+}
+
+function formatDetailContent(value){
+  if(Array.isArray(value)){
+    const items = value.map(item => String(item ?? '').trim()).filter(Boolean);
+    if(!items.length) return '';
+    return `<ul>${items.map(item => `<li>${escapeDetailText(item)}</li>`).join('')}</ul>`;
+  }
+
+  const lines = String(value ?? '').replace(/\r/g,'').split('\n');
+  const blocks = [];
+  let paragraph = [];
+  let bullets = [];
+  const flushParagraph = () => {
+    if(paragraph.length){
+      blocks.push(`<p>${paragraph.map(escapeDetailText).join('<br>')}</p>`);
+      paragraph = [];
+    }
+  };
+  const flushBullets = () => {
+    if(bullets.length){
+      blocks.push(`<ul>${bullets.map(item => `<li>${escapeDetailText(item)}</li>`).join('')}</ul>`);
+      bullets = [];
+    }
+  };
+
+  lines.forEach(line => {
+    const trimmed = line.trim();
+    if(!trimmed){ flushParagraph(); flushBullets(); return; }
+    const bullet = trimmed.match(/^(?:[•●▪*-]|\d+[.)])\s+(.+)$/);
+    if(bullet){ flushParagraph(); bullets.push(bullet[1]); }
+    else { flushBullets(); paragraph.push(trimmed); }
+  });
+  flushParagraph();
+  flushBullets();
+  return blocks.join('');
+}
+
+function detailSection(title, value){
+  if(!value || (Array.isArray(value) && !value.length)) return '';
+  const content = formatDetailContent(value);
+  if(!content) return '';
+  return `<section class="info-section"><h3>${escapeDetailText(title)}</h3><div class="info-content">${content}</div></section>`;
+}
+
 function openProduct(id){
   const p = products.find(x => x.id === id);
   if(!p) return;
 
   history.pushState({}, '', '#product=' + id);
-
   document.getElementById('brandSection').style.display='none';
   document.querySelector('.promo').style.display='none';
   document.querySelector('.hero').style.display='none';
 
-  const galleryImages = (Array.isArray(p.images) && p.images.length ? p.images : [p.image]).filter(Boolean);
-  const gallery = galleryImages.map(src => `<img src="${src}" alt="${p.name}">`).join('');
-  const thumbnails = galleryImages.map((src, i) => `<button type="button" onclick="showProductImage(${i})" aria-label="${i+1}-rasm"><img src="${src}" alt=""></button>`).join('');
+  const extraImages = (p.extraImages || []).map(src =>
+    `<img src="${src}" alt="${p.name}" style="width:100%;max-height:220px;object-fit:contain;margin-top:12px;">`
+  ).join('');
 
   document.getElementById('categorySection').innerHTML=`
   <div class="detail">
-    <div class="product-gallery">
-      <div class="product-gallery-main" id="productGalleryMain">${gallery}</div>
-      ${galleryImages.length > 1 ? `<div class="product-gallery-thumbs">${thumbnails}</div>` : ''}
-    </div>
+    <img src="${p.image || ''}" alt="${p.name}" style="width:100%;max-height:300px;object-fit:contain;">
     <h2>${p.name}</h2>
-    <p>${p.quantity}</p>
-    <p>${p.flavor}</p>
-    <p>${p.description}</p>
-    <p>Eski narxi: <del>$${p.oldPrice}</del></p>
-    <h2 style="color:#c0005a;">$${p.price}</h2>
+    <p>${p.quantity || ''}</p>
+    <p>${p.flavor || ''}</p>
+    ${detailSection('Mahsulot tavsifi',p.description)}
+    <p>Eski narxi: <del>${p.oldPrice ? '$'+p.oldPrice : ''}</del></p>
+    <h2 style="color:#c0005a;">$${p.price ?? 0}</h2>
+    ${detailSection('Xususiyatlari',p.features)}
+    ${detailSection('Foydasi',p.benefits)}
+    ${detailSection('Tarkibi',p.ingredients)}
+    ${detailSection('Qo‘llash usuli',p.usage)}
+    ${detailSection('Kimlar uchun',p.suitableFor)}
+    ${detailSection('Ishlab chiqarilgan mamlakat',p.country)}
+    ${detailSection('Qo‘shimcha ma’lumot',p.extraInfo)}
+    ${extraImages}
+    <br><br>
     <button class="cta" onclick="addToCart('${p.id}')">🛒 Savatchaga qo‘shish</button>
     <br><br>
     <button class="back" onclick="openCategory(5)">← Orqaga</button>
     <button class="back" onclick="openCart()">🛒 Savatcha (${cart.reduce((s,p)=>s+p.qty,0)})</button>
   </div>`;
   window.scrollTo(0,0);
-}
-
-function showProductImage(index){
-  const gallery = document.getElementById('productGalleryMain');
-  if(!gallery) return;
-  gallery.scrollTo({left: gallery.clientWidth * index, behavior:'smooth'});
 }
 
 function openCart(){
@@ -483,7 +525,7 @@ function openCategory(index){
 
   const cards = matching.map(p => `
     <div class="horizontal-product-card">
-      <img src="${p.image || ''}" alt="" style="width:100%;height:190px;max-height:190px;object-fit:contain;">
+      <img src="${p.image || ''}" alt="" style="width:100%;max-height:180px;object-fit:contain;">
       <h3>${p.name || ''}</h3>
       <p>${p.quantity || ''}</p>
       <p>${p.flavor || ''}</p>
@@ -545,13 +587,20 @@ setLang('uz');
         id: doc.id,
         name: data.name || '',
         image: data.image || '',
-        images: Array.isArray(data.images) && data.images.length ? data.images : [data.image || ''],
         price: Number(data.price || 0),
         oldPrice: Number(data.oldPrice || 0),
         quantity: data.quantity || '',
         flavor: data.flavor || '',
         description: data.description || '',
-        category: data.category || ''
+        category: data.category || '',
+        features: data.features || [],
+        benefits: data.benefits || [],
+        ingredients: data.ingredients || '',
+        usage: data.usage || '',
+        suitableFor: data.suitableFor || '',
+        country: data.country || '',
+        extraInfo: data.extraInfo || '',
+        extraImages: data.extraImages || []
       };
     });
     products.splice(0, products.length, ...liveProducts);
