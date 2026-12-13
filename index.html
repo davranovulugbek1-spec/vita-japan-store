@@ -194,6 +194,45 @@ body{background:#fff1f7}
 .product-gallery-thumb.active{border:2px solid #bd0759}
 .product-gallery-thumb img{display:block;width:100%;height:100%;object-fit:contain}
 
+#categorySection .detail .detail-price-pill{
+  width:100% !important;
+  min-height:58px !important;
+  box-sizing:border-box !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  gap:12px !important;
+  margin:20px 0 !important;
+  padding:9px 20px !important;
+  border:2px solid #e9bfd0 !important;
+  border-radius:999px !important;
+  background:#fff !important;
+}
+#categorySection .detail .detail-price-pill del{
+  color:#999 !important;
+  font-size:20px !important;
+  text-decoration:line-through !important;
+}
+#categorySection .detail .detail-price-pill strong{
+  margin-left:auto !important;
+  color:#c0005a !important;
+  font-size:28px !important;
+  font-weight:800 !important;
+}
+#categorySection .detail .product-description{
+  margin:14px 0 18px;
+  color:#302630;
+  font-size:18px;
+  line-height:1.65;
+  overflow-wrap:anywhere;
+}
+#categorySection .detail .product-description-paragraph{
+  margin:0 0 14px;
+  padding:0;
+}
+#categorySection .detail .product-description-paragraph:last-child{
+  margin-bottom:0;
+}
 </style>
 </head>
 <body>
@@ -424,6 +463,29 @@ function openProduct(id){
     `<button class="product-gallery-thumb ${i === 0 ? 'active' : ''}" type="button" onclick="showProductImage(${i})" aria-label="${i+1}-rasm"><img src="${src}" alt="${p.name} ${i+1}"></button>`
   ).join('');
 
+  // Agar eski narx tavsif matniga yozilgan bo'lsa, uni narx ovaliga ko'chiramiz.
+  const originalDescription = String(p.description || '');
+  const oldPriceMatch = originalDescription.match(/(?:Eski\s*narxi|Old\s*price)\s*:?\s*\$?\s*([0-9]+(?:[.,][0-9]+)?)/i);
+  const displayOldPrice = p.oldPrice || (oldPriceMatch ? oldPriceMatch[1].replace(',', '.') : '');
+  const cleanDescription = originalDescription
+    .replace(/<br\s*\/?>/gi, '\n')
+    .replace(/(?:^|\n)\s*(?:Eski\s*narxi|Old\s*price)\s*:?\s*\$?\s*[0-9]+(?:[.,][0-9]+)?\s*/gi, '')
+    .trim();
+
+  // Admin paneldagi yangi qator va bo'sh qatorlarni mahsulot oynasida abzas qilib ko'rsatamiz.
+  const escapeDescription = value => value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+  const formattedDescription = cleanDescription
+    .split(/\n\s*\n/)
+    .map(paragraph => paragraph.trim())
+    .filter(Boolean)
+    .map(paragraph => `<p class="product-description-paragraph">${escapeDescription(paragraph).replace(/\n/g, '<br>')}</p>`)
+    .join('');
+
   document.getElementById('categorySection').innerHTML=`
   <div class="detail">
     <div class="product-gallery">
@@ -431,10 +493,10 @@ function openProduct(id){
       ${galleryImages.length > 1 ? `<div class="product-gallery-thumbs">${thumbnails}</div>` : ''}
     </div>
     <h2>${p.name}</h2>
-    <p>${p.description}</p>
+    <div class="product-description">${formattedDescription}</div>
     <div class="detail-price-pill">
-      ${p.oldPrice ? `<del>$${p.oldPrice}</del>` : '<span></span>'}
-      <strong>$${p.price}</strong>
+      ${displayOldPrice ? `<del>$${displayOldPrice}</del>` : '<span></span>'}
+      <strong>$${p.price ?? 0}</strong>
     </div>
     <button class="cta" onclick="addToCart('${p.id}')">🛒 Savatchaga qo‘shish</button>
     <br><br>
