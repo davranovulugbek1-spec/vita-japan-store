@@ -56,13 +56,9 @@ section{margin:0 14px 24px}
 .category img{width:100%;height:55px;object-fit:contain;margin-bottom:6px}
 .detail{background:white;border:1px solid #f2d7e3;border-radius:18px;padding:18px}
 .detail h3{margin-top:0;color:#a20a50}
-.product-description{font-size:16px;line-height:1.7;color:#30242d;margin:18px 0 22px}
-.product-description p{margin:0 0 14px;white-space:normal}
-.product-description p:last-child{margin-bottom:0}
-.product-description p br{display:block;content:"";margin-top:7px}
-
 .back{border:0;border-radius:20px;background:#bd0759;color:white;padding:10px 16px;font-weight:700;margin-top:12px}
 
+.product-description{font-size:16px;line-height:1.7;margin:18px 0 22px;color:#30242d}.product-description p{margin:0 0 14px}.product-description p:last-child{margin-bottom:0}
 .horizontal-products{
   display:flex;
   align-items:stretch;
@@ -167,6 +163,9 @@ body{background:#fff1f7}
 .product-gallery-thumbs button{flex:0 0 66px;width:66px;height:66px;border:1px solid #edc3d5;border-radius:10px;background:#fff;padding:4px;overflow:hidden}
 .product-gallery-thumbs img{width:100%;height:100%;object-fit:contain}
 
+
+.vitamin-subsection{margin:24px 0 30px}
+.vitamin-subsection>h3{font-size:23px;margin:0 0 14px;color:#a20a50}
 </style>
 </head>
 <body>
@@ -382,7 +381,6 @@ function escapeProductText(value){
     '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
   })[ch]);
 }
-
 function formatProductDescription(value){
   const text = String(value || '').replace(/\r\n?/g, '\n').trim();
   if(!text) return '';
@@ -485,6 +483,7 @@ function sendOrder(){
 }
 
 
+
 function openCategory(index){
   history.pushState({}, '', '#category=' + index);
   document.getElementById('brandSection').style.display='none';
@@ -501,7 +500,7 @@ function openCategory(index){
     (index === 5 && (!p.category || norm(p.category) === 'vitaminlar va kollagen'))
   );
 
-  const cards = matching.map(p => `
+  const makeCard = p => `
     <div class="horizontal-product-card">
       <img src="${p.image || ''}" alt="" style="width:100%;height:190px;max-height:190px;object-fit:contain;">
       <h3>${p.name || ''}</h3>
@@ -510,14 +509,37 @@ function openCategory(index){
       <p><del style="color:#999;">${p.oldPrice ? '$'+p.oldPrice : ''}</del>
       <b style="color:#c0005a;font-size:21px;">$${p.price ?? 0}</b></p>
       <button class="cta" onclick="openProduct('${p.id}')">Mahsulotni ko‘rish →</button>
-    </div>`).join('');
+    </div>`;
+
+  let content = '';
+  if(index === 5){
+    const groupOf = p => {
+      const explicit = norm(p.subcategory || p.group || p.type || '');
+      const words = norm((p.name || '') + ' ' + (p.description || '') + ' ' + (p.category || ''));
+      if(explicit.includes('kollagen') || explicit.includes('collagen')) return 'Kollagen';
+      if(explicit.includes('vitamin')) return 'Vitaminlar';
+      if(/\b(collagen|kollagen)\b/.test(words)) return 'Kollagen';
+      if(/\b(vitamin|vitamins)\b/.test(words)) return 'Vitaminlar';
+      return 'Vitaminlar';
+    };
+    const vitamins = matching.filter(p => groupOf(p) === 'Vitaminlar');
+    const collagens = matching.filter(p => groupOf(p) === 'Kollagen');
+    const section = (title, items) => `
+      <section class="vitamin-subsection">
+        <h3>${title}</h3>
+        <div class="horizontal-products">
+          ${items.map(makeCard).join('') || '<p>Bu bo‘limda hozircha mahsulot yo‘q.</p>'}
+        </div>
+      </section>`;
+    content = section('Vitaminlar', vitamins) + section('Kollagen', collagens);
+  } else {
+    content = `<div class="horizontal-products">${matching.map(makeCard).join('') || '<p>Bu kategoriyada hozircha mahsulot yo‘q.</p>'}</div>`;
+  }
 
   document.getElementById('categorySection').innerHTML = `
     <div class="detail">
       <h2>${visibleName}</h2>
-      <div class="horizontal-products">
-        ${cards || '<p>Bu kategoriyada hozircha mahsulot yo‘q.</p>'}
-      </div>
+      ${content}
       <button class="back" onclick="goBack()">← Orqaga</button>
     </div>`;
   window.scrollTo(0,0);
@@ -571,7 +593,8 @@ setLang('uz');
         quantity: data.quantity || '',
         flavor: data.flavor || '',
         description: data.description || '',
-        category: data.category || ''
+        category: data.category || '',
+        subcategory: data.subcategory || ''
       };
     });
     products.splice(0, products.length, ...liveProducts);
