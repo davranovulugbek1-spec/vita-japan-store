@@ -166,6 +166,31 @@ body{background:#fff1f7}
 
 .vitamin-subsection{margin:24px 0 30px}
 .vitamin-subsection>h3{font-size:23px;margin:0 0 14px;color:#a20a50}
+
+.product-price-pill{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  width:max-content;
+  max-width:100%;
+  padding:8px 17px;
+  margin:10px 0 14px;
+  border:1.5px solid #f0c4d7;
+  border-radius:999px;
+  background:#fff0f6;
+  white-space:nowrap;
+}
+.product-price-pill del{
+  color:#999;
+  font-size:16px;
+  font-weight:500;
+}
+.product-price-pill b{
+  color:#c0005a;
+  font-size:21px;
+  font-weight:800;
+}
 </style>
 </head>
 <body>
@@ -515,8 +540,10 @@ function openCategory(index){
       <h3>${p.name || ''}</h3>
       <p>${p.quantity || ''}</p>
       <p>${p.flavor || ''}</p>
-      <p><del style="color:#999;">${p.oldPrice ? '$'+p.oldPrice : ''}</del>
-      <b style="color:#c0005a;font-size:21px;">$${p.price ?? 0}</b></p>
+      <div class="product-price-pill">
+        ${p.oldPrice ? `<del>$${p.oldPrice}</del>` : ''}
+        <b>$${p.price ?? 0}</b>
+      </div>
       <button class="cta" onclick="openProduct('${p.id}')">Mahsulotni ko‘rish →</button>
     </div>`;
 
