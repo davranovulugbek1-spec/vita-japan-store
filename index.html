@@ -494,11 +494,20 @@ function openCategory(index){
   const categoryEl = document.querySelectorAll('#categories .category')[index];
   const visibleName = categoryEl?.querySelector('span')?.textContent?.trim() || categoryName;
   const norm = s => (s || '').toString().trim().toLowerCase();
-  const matching = products.filter(p =>
-    norm(p.category) === norm(categoryName) ||
-    norm(p.category) === norm(visibleName) ||
-    (index === 5 && (!p.category || norm(p.category) === 'vitaminlar va kollagen'))
-  );
+  const matching = products.filter(p => {
+    const mainCategory = norm(p.category);
+    const innerSection = norm(p.subcategory || p.group || p.type || '');
+    if(index === 5){
+      // Include products assigned through the admin's inner-section selector,
+      // even if their main category text differs or is blank.
+      return ['vitaminlar','kollagen'].includes(innerSection) ||
+        mainCategory === norm(categoryName) ||
+        mainCategory === norm(visibleName) ||
+        mainCategory === 'vitaminlar va kollagen' ||
+        !mainCategory;
+    }
+    return mainCategory === norm(categoryName) || mainCategory === norm(visibleName);
+  });
 
   const makeCard = p => `
     <div class="horizontal-product-card">
@@ -516,8 +525,10 @@ function openCategory(index){
     const groupOf = p => {
       const explicit = norm(p.subcategory || p.group || p.type || '');
       const words = norm((p.name || '') + ' ' + (p.description || '') + ' ' + (p.category || ''));
-      if(explicit.includes('kollagen') || explicit.includes('collagen')) return 'Kollagen';
-      if(explicit.includes('vitamin')) return 'Vitaminlar';
+      // Never override a section explicitly selected in the admin panel.
+      if(explicit === 'kollagen' || explicit === 'collagen') return 'Kollagen';
+      if(explicit === 'vitaminlar' || explicit === 'vitamin' || explicit === 'vitamins') return 'Vitaminlar';
+      // Backward-compatible grouping for older products without an inner-section value.
       if(/\b(collagen|kollagen)\b/.test(words)) return 'Kollagen';
       if(/\b(vitamin|vitamins)\b/.test(words)) return 'Vitaminlar';
       return 'Vitaminlar';
