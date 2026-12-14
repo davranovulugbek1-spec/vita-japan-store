@@ -526,12 +526,15 @@ function openCategory(index){
   // Sub-bo‘limni mahsulotning category/subcategory/type maydonidan aniqlaymiz.
   // Agar bu maydon bo‘lmasa, mahsulot nomi va tavsifidagi so‘zlarga qaraymiz.
   function productGroup(p){
+    // Admin panelda tanlangan kategoriya eng ustuvor hisoblanadi.
     const explicit = norm(p.subcategory || p.group || p.type || p.category);
+    if (/(^|\b)(kollagen|collagen|коллаген)(\b|$)/i.test(explicit)) return 'collagen';
+    if (/(^|\b)(vitaminlar|vitamins|vitamin|витамины|витамин|dha|omega)(\b|$)/i.test(explicit)) return 'vitamins';
+
+    // Kategoriya belgilanmagan bo‘lsa, nomi va tavsifidan aniqlaymiz.
     const words = norm((p.name || '') + ' ' + (p.description || '') + ' ' + (p.flavor || ''));
-    if (/(vitamin|витамин|dha|omega|мультивитамин)/i.test(explicit) ||
-        /(vitamin|витамин|dha|omega|мультивитамин)/i.test(words)) return 'vitamins';
-    if (/(collagen|kollagen|коллаген)/i.test(explicit) ||
-        /(collagen|kollagen|коллаген)/i.test(words)) return 'collagen';
+    if (/(collagen|kollagen|коллаген)/i.test(words)) return 'collagen';
+    if (/(vitamin|витамин|dha|omega|мультивитамин)/i.test(words)) return 'vitamins';
     return 'collagen';
   }
 
