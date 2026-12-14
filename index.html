@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="uz">
 <head>
@@ -55,112 +56,85 @@ section{margin:0 14px 24px}
 .category img{width:100%;height:55px;object-fit:contain;margin-bottom:6px}
 .detail{background:white;border:1px solid #f2d7e3;border-radius:18px;padding:18px}
 .detail h3{margin-top:0;color:#a20a50}
-.back{border:0;border-radius:20px;background:#bd0759;color:white;padding:10px 16px;font-weight:700;margin-top:12px}
+.product-description{font-size:16px;line-height:1.7;color:#30242d;margin:18px 0 22px}
+.product-description p{margin:0 0 14px;white-space:normal}
+.product-description p:last-child{margin-bottom:0}
+.product-description p br{display:block;content:"";margin-top:7px}
 
+.back{border:0;border-radius:20px;background:#bd0759;color:white;padding:10px 16px;font-weight:700;margin-top:12px}
 
 .horizontal-products{
   display:flex;
-  flex-direction:row;
-  flex-wrap:nowrap;
-  gap:12px;
   align-items:stretch;
-  width:100%;
+  gap:14px;
   overflow-x:auto;
   overflow-y:hidden;
   padding:4px 2px 14px;
   scroll-snap-type:x mandatory;
   -webkit-overflow-scrolling:touch;
-  scrollbar-width:thin;
-}
-.horizontal-products > .horizontal-product-card{
-  flex:0 0 82%;
-  width:82%;
-  max-width:320px;
-  scroll-snap-align:start;
 }
 .horizontal-product-card{
+  flex:0 0 72%;
+  width:72%;
+  max-width:290px;
   min-width:0;
+  min-height:500px;
   display:flex;
   flex-direction:column;
   align-items:stretch;
   overflow:hidden;
-  background:#fffafd;
-  border:1px solid #f0c9da;
+  background:#fff;
+  border:1px solid #f2d7e3;
   border-radius:16px;
   padding:9px;
-  box-shadow:0 3px 9px #9a315010;
+  scroll-snap-align:start;
 }
 .horizontal-product-card img{
   display:block;
   width:100%;
-  height:112px;
-  max-height:112px;
+  height:190px;
+  max-height:190px;
   object-fit:contain;
-  flex:0 0 112px;
-  background:#fff;
-  border-radius:10px;
+  flex:0 0 190px;
 }
 .horizontal-product-card h3{
-  min-height:2.5em;
-  margin:8px 0 5px;
-  color:#a20a50;
-  font-size:14px;
-  line-height:1.25;
+  min-height:2em;
+  margin:10px 0;
   overflow-wrap:anywhere;
 }
 .horizontal-product-card p{
   overflow-wrap:anywhere;
-  margin:3px 0 5px;
-  font-size:12px;
-  line-height:1.35;
+  margin:5px 0 7px;
 }
-.horizontal-product-card .product-description{
-  min-height:3.9em;
+.horizontal-product-card p:nth-of-type(1),
+.horizontal-product-card p:nth-of-type(2){
+  min-height:1.5em;
 }
-.horizontal-product-card .product-price{
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  width:100%;
-  min-height:42px;
-  margin:8px 0;
-  padding:5px 8px;
-  border:2px solid #e6a9c2;
-  border-radius:999px;
-  color:#c0005a;
-  font-size:20px;
-  font-weight:850;
-  background:#fff;
+.horizontal-product-card p:nth-of-type(3){
+  flex:0 0 auto;
 }
-.horizontal-product-card .product-price del{
-  margin-right:7px;
-  color:#999;
-  font-size:12px;
-  font-weight:500;
+.horizontal-product-card p:nth-of-type(4){
+  margin-top:auto;
+  min-height:38px;
 }
 .horizontal-product-card .cta{
   display:block;
   width:100%;
-  min-height:42px;
+  max-width:100%;
+  min-height:52px;
   margin-top:auto;
-  padding:10px 6px;
+  padding:12px 10px;
   text-align:center;
-  font-size:12px;
-  line-height:1.25;
   white-space:normal;
   overflow-wrap:anywhere;
+  box-sizing:border-box;
+  font-size:15px;
 }
-.product-group-title{
-  margin:18px 0 9px;
-  color:#920b48;
-  font-size:20px;
-  line-height:1.2;
-}
-.product-group-title:first-child{margin-top:0}
+.horizontal-products::-webkit-scrollbar{height:5px}
+.horizontal-products::-webkit-scrollbar-thumb{background:#efbfd2;border-radius:8px}
 footer{text-align:center;background:#ffedf4;color:#8d5570;padding:23px 12px;border-radius:25px 25px 0 0;margin-top:28px}
 footer a{color:#b20b58;font-weight:700}
 @media(min-width:600px){
-.horizontal-products > .horizontal-product-card{flex-basis:280px;width:280px}
 .hero,.promo,section,.benefits{max-width:760px;margin-left:auto;margin-right:auto}
 .hero{min-height:280px;padding:35px}
 .hero h1{font-size:36px}
@@ -186,12 +160,12 @@ body{background:#fff1f7}
 
 /* Product detail image gallery */
 .product-gallery{margin:0 0 18px}
-.product-gallery-main{width:100%;height:300px;background:#fff;border:1px solid #f2d7e3;border-radius:16px;overflow:hidden;display:flex;align-items:center;justify-content:center}
-.product-gallery-main img{display:block;width:100%;height:300px;object-fit:contain;padding:8px}
-.product-gallery-thumbs{display:flex;gap:9px;overflow-x:auto;padding:10px 2px 3px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
-.product-gallery-thumb{flex:0 0 68px;width:68px;height:68px;border:1px solid #edc3d5;border-radius:10px;background:#fff;padding:4px;overflow:hidden}
-.product-gallery-thumb.active{border:2px solid #bd0759}
-.product-gallery-thumb img{display:block;width:100%;height:100%;object-fit:contain}
+.product-gallery-main{width:100%;height:300px;background:#fff;border:1px solid #f2d7e3;border-radius:16px;overflow:hidden;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.product-gallery-main::-webkit-scrollbar{display:none}
+.product-gallery-main img{flex:0 0 100%;width:100%;height:300px;object-fit:contain;scroll-snap-align:center;padding:8px}
+.product-gallery-thumbs{display:flex;gap:9px;overflow-x:auto;padding:10px 2px 3px;scrollbar-width:thin}
+.product-gallery-thumbs button{flex:0 0 66px;width:66px;height:66px;border:1px solid #edc3d5;border-radius:10px;background:#fff;padding:4px;overflow:hidden}
+.product-gallery-thumbs img{width:100%;height:100%;object-fit:contain}
 
 </style>
 </head>
@@ -402,6 +376,21 @@ function changeQty(id, amount){
   openCart();
 }
 
+
+function escapeProductText(value){
+  return String(value || '').replace(/[&<>"']/g, ch => ({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  })[ch]);
+}
+
+function formatProductDescription(value){
+  const text = String(value || '').replace(/\r\n?/g, '\n').trim();
+  if(!text) return '';
+  return text.split(/\n\s*\n/).map(paragraph =>
+    `<p>${escapeProductText(paragraph).replace(/\n/g, '<br>')}</p>`
+  ).join('');
+}
+
 function openProduct(id){
   const p = products.find(x => x.id === id);
   if(!p) return;
@@ -412,23 +401,20 @@ function openProduct(id){
   document.querySelector('.promo').style.display='none';
   document.querySelector('.hero').style.display='none';
 
-  // Firebase'dan kelgan rasmlarni yagona massivga keltiramiz.
-  const galleryImages = [...new Set((Array.isArray(p.images) ? p.images : [])
-    .concat(p.image ? [p.image] : []).filter(src => typeof src === 'string' && src.trim()))];
-  window.currentProductGallery = galleryImages;
-  const firstImage = galleryImages[0] || '';
-  const thumbnails = galleryImages.map((src, i) =>
-    `<button class="product-gallery-thumb ${i === 0 ? 'active' : ''}" type="button" onclick="showProductImage(${i})" aria-label="${i+1}-rasm"><img src="${src}" alt="${p.name} ${i+1}"></button>`
-  ).join('');
+  const galleryImages = (Array.isArray(p.images) && p.images.length ? p.images : [p.image]).filter(Boolean);
+  const gallery = galleryImages.map(src => `<img src="${src}" alt="${p.name}">`).join('');
+  const thumbnails = galleryImages.map((src, i) => `<button type="button" onclick="showProductImage(${i})" aria-label="${i+1}-rasm"><img src="${src}" alt=""></button>`).join('');
 
   document.getElementById('categorySection').innerHTML=`
   <div class="detail">
     <div class="product-gallery">
-      <div class="product-gallery-main"><img id="productGalleryMainImage" src="${firstImage}" alt="${p.name}"></div>
+      <div class="product-gallery-main" id="productGalleryMain">${gallery}</div>
       ${galleryImages.length > 1 ? `<div class="product-gallery-thumbs">${thumbnails}</div>` : ''}
     </div>
     <h2>${p.name}</h2>
-    <p>${p.description}</p>
+    <p>${p.quantity}</p>
+    <p>${p.flavor}</p>
+    <div class="product-description">${formatProductDescription(p.description)}</div>
     <p>Eski narxi: <del>$${p.oldPrice}</del></p>
     <h2 style="color:#c0005a;">$${p.price}</h2>
     <button class="cta" onclick="addToCart('${p.id}')">🛒 Savatchaga qo‘shish</button>
@@ -440,13 +426,9 @@ function openProduct(id){
 }
 
 function showProductImage(index){
-  const images = window.currentProductGallery || [];
-  const main = document.getElementById('productGalleryMainImage');
-  if(!main || !images[index]) return;
-  main.src = images[index];
-  document.querySelectorAll('.product-gallery-thumb').forEach((button, i) => {
-    button.classList.toggle('active', i === index);
-  });
+  const gallery = document.getElementById('productGalleryMain');
+  if(!gallery) return;
+  gallery.scrollTo({left: gallery.clientWidth * index, behavior:'smooth'});
 }
 
 function openCart(){
@@ -513,71 +495,29 @@ function openCategory(index){
   const categoryEl = document.querySelectorAll('#categories .category')[index];
   const visibleName = categoryEl?.querySelector('span')?.textContent?.trim() || categoryName;
   const norm = s => (s || '').toString().trim().toLowerCase();
-
   const matching = products.filter(p =>
     norm(p.category) === norm(categoryName) ||
     norm(p.category) === norm(visibleName) ||
-    (index === 5 && (
-      !p.category ||
-      ['vitaminlar va kollagen','витамины и коллаген','vitaminlar','vitamins','kollagen','collagen','коллаген','витамины'].includes(norm(p.category))
-    ))
+    (index === 5 && (!p.category || norm(p.category) === 'vitaminlar va kollagen'))
   );
 
-  // Sub-bo‘limni mahsulotning category/subcategory/type maydonidan aniqlaymiz.
-  // Agar bu maydon bo‘lmasa, mahsulot nomi va tavsifidagi so‘zlarga qaraymiz.
-  function productGroup(p){
-    // Admin panelda tanlangan kategoriya eng ustuvor hisoblanadi.
-    const explicit = norm(p.subcategory || p.group || p.type || p.category);
-    if (/(^|\b)(kollagen|collagen|коллаген)(\b|$)/i.test(explicit)) return 'collagen';
-    if (/(^|\b)(vitaminlar|vitamins|vitamin|витамины|витамин|dha|omega)(\b|$)/i.test(explicit)) return 'vitamins';
-
-    // Kategoriya belgilanmagan bo‘lsa, nomi va tavsifidan aniqlaymiz.
-    const words = norm((p.name || '') + ' ' + (p.description || '') + ' ' + (p.flavor || ''));
-    if (/(collagen|kollagen|коллаген)/i.test(words)) return 'collagen';
-    if (/(vitamin|витамин|dha|omega|мультивитамин)/i.test(words)) return 'vitamins';
-    return 'collagen';
-  }
-
-  function renderProductCards(list){
-    return list.map(p => `
-      <div class="horizontal-product-card">
-        <img src="${p.image || ''}" alt="${p.name || ''}">
-        <h3>${p.name || ''}</h3>
-        ${p.quantity ? `<p><b>${p.quantity}</b></p>` : ''}
-        ${(p.flavor || p.description) ? `<p class="product-description">${p.flavor || p.description || ''}</p>` : ''}
-        <div class="product-price">
-          ${p.oldPrice ? `<del>$${p.oldPrice}</del>` : ''}
-          <span>$${p.price ?? 0}</span>
-        </div>
-        <button class="cta" onclick="openProduct('${p.id}')">Mahsulotni ko‘rish →</button>
-      </div>`).join('');
-  }
-
-  let productsContent = '';
-  if(index === 5){
-    const collagenProducts = matching.filter(p => productGroup(p) === 'collagen');
-    const vitaminProducts = matching.filter(p => productGroup(p) === 'vitamins');
-
-    productsContent = `
-      <h3 class="product-group-title">🌸 Kollagen</h3>
-      <div class="horizontal-products">
-        ${renderProductCards(collagenProducts) || '<p>Hozircha kollagen mahsuloti yo‘q.</p>'}
-      </div>
-      <h3 class="product-group-title">💊 Vitaminlar</h3>
-      <div class="horizontal-products">
-        ${renderProductCards(vitaminProducts) || '<p>Hozircha vitamin mahsuloti yo‘q.</p>'}
-      </div>`;
-  } else {
-    productsContent = `
-      <div class="horizontal-products">
-        ${renderProductCards(matching) || '<p>Bu kategoriyada hozircha mahsulot yo‘q.</p>'}
-      </div>`;
-  }
+  const cards = matching.map(p => `
+    <div class="horizontal-product-card">
+      <img src="${p.image || ''}" alt="" style="width:100%;height:190px;max-height:190px;object-fit:contain;">
+      <h3>${p.name || ''}</h3>
+      <p>${p.quantity || ''}</p>
+      <p>${p.flavor || ''}</p>
+      <p><del style="color:#999;">${p.oldPrice ? '$'+p.oldPrice : ''}</del>
+      <b style="color:#c0005a;font-size:21px;">$${p.price ?? 0}</b></p>
+      <button class="cta" onclick="openProduct('${p.id}')">Mahsulotni ko‘rish →</button>
+    </div>`).join('');
 
   document.getElementById('categorySection').innerHTML = `
     <div class="detail">
       <h2>${visibleName}</h2>
-      ${productsContent}
+      <div class="horizontal-products">
+        ${cards || '<p>Bu kategoriyada hozircha mahsulot yo‘q.</p>'}
+      </div>
       <button class="back" onclick="goBack()">← Orqaga</button>
     </div>`;
   window.scrollTo(0,0);
