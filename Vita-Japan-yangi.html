@@ -57,93 +57,82 @@ section{margin:0 14px 24px}
 .detail h3{margin-top:0;color:#a20a50}
 .back{border:0;border-radius:20px;background:#bd0759;color:white;padding:10px 16px;font-weight:700;margin-top:12px}
 
-
+/* Mahsulot katalogi: telefonda 2 ta karta yonma-yon */
 .horizontal-products{
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:10px;
+  gap:9px;
   align-items:stretch;
+  width:100%;
   padding:4px 0 12px;
+  overflow:visible;
 }
 .horizontal-product-card{
-  min-width:0;
   display:flex;
   flex-direction:column;
-  align-items:stretch;
+  width:100%;
+  min-width:0;
+  max-width:100%;
+  min-height:0;
+  margin:0;
+  padding:6px;
   overflow:hidden;
   background:#fffafd;
-  border:1px solid #f0c9da;
-  border-radius:16px;
-  padding:9px;
+  border:1px solid #f2d7e3;
+  border-radius:14px;
   box-shadow:0 3px 9px #9a315010;
+  cursor:pointer;
 }
 .horizontal-product-card img{
   display:block;
   width:100%;
-  height:112px;
-  max-height:112px;
+  height:clamp(205px,54vw,245px);
+  max-height:none;
+  flex:0 0 auto;
   object-fit:contain;
-  flex:0 0 112px;
   background:#fff;
-  border-radius:10px;
+  border-radius:9px;
+  transform:scale(1.18);
+  transform-origin:center center;
 }
 .horizontal-product-card h3{
-  min-height:2.5em;
-  margin:8px 0 5px;
+  min-height:0;
+  margin:8px 2px 5px;
   color:#a20a50;
-  font-size:14px;
+  font-size:13px;
   line-height:1.25;
   overflow-wrap:anywhere;
 }
-.horizontal-product-card p{
-  overflow-wrap:anywhere;
-  margin:3px 0 5px;
-  font-size:12px;
-  line-height:1.35;
-}
-.horizontal-product-card .product-description{
-  min-height:3.9em;
-}
+.horizontal-product-card p,
+.horizontal-product-card .cta{display:none !important;}
 .horizontal-product-card .product-price{
   display:flex;
   align-items:center;
   justify-content:center;
+  gap:4px;
   width:100%;
-  min-height:42px;
-  margin:8px 0;
-  padding:5px 8px;
+  min-width:0;
+  min-height:34px;
+  margin:3px 0 1px;
+  padding:4px;
   border:2px solid #e6a9c2;
-  border-radius:999px;
-  color:#c0005a;
-  font-size:20px;
-  font-weight:850;
+  border-radius:22px;
   background:#fff;
-}
-.horizontal-product-card .product-price del{
-  margin-right:7px;
-  color:#999;
-  font-size:12px;
-  font-weight:500;
-}
-.horizontal-product-card .cta{
-  display:block;
-  width:100%;
-  min-height:42px;
-  margin-top:auto;
-  padding:10px 6px;
-  text-align:center;
-  font-size:12px;
-  line-height:1.25;
-  white-space:normal;
-  overflow-wrap:anywhere;
-}
-.product-group-title{
-  margin:18px 0 9px;
-  color:#920b48;
-  font-size:20px;
+  color:#c0005a;
+  font-size:16px;
+  font-weight:850;
   line-height:1.2;
 }
-.product-group-title:first-child{margin-top:0}
+.horizontal-product-card .product-price del{
+  margin-right:1px;
+  color:#999;
+  font-size:10px;
+  font-weight:500;
+}
+@media(min-width:600px){
+  .horizontal-products{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .horizontal-product-card img{height:280px;}
+}
 footer{text-align:center;background:#ffedf4;color:#8d5570;padding:23px 12px;border-radius:25px 25px 0 0;margin-top:28px}
 footer a{color:#b20b58;font-weight:700}
 @media(min-width:600px){
@@ -178,97 +167,6 @@ body{background:#fff1f7}
 .product-gallery-thumb{flex:0 0 68px;width:68px;height:68px;border:1px solid #edc3d5;border-radius:10px;background:#fff;padding:4px;overflow:hidden}
 .product-gallery-thumb.active{border:2px solid #bd0759}
 .product-gallery-thumb img{display:block;width:100%;height:100%;object-fit:contain}
-
-
-
-/* KATALOG: telefonda ham doim 2 ta ixcham karta yonma-yon */
-#categorySection, #categorySection * { box-sizing:border-box; }
-#categorySection .detail {
-  width:100% !important; max-width:none !important; min-width:0 !important;
-  padding:10px !important; overflow:hidden !important;
-}
-#categorySection .horizontal-products {
-  display:grid !important;
-  grid-template-columns:repeat(2,minmax(0,1fr)) !important;
-  grid-auto-flow:row !important;
-  gap:8px !important;
-  width:100% !important; max-width:100% !important; min-width:0 !important;
-  padding:4px 0 12px !important;
-  overflow:visible !important;
-}
-#categorySection .horizontal-product-card {
-  display:flex !important; flex-direction:column !important;
-  width:100% !important; min-width:0 !important; max-width:100% !important;
-  margin:0 !important; padding:6px !important; overflow:hidden !important;
-  cursor:pointer; border-radius:12px !important;
-}
-#categorySection .horizontal-product-card img {
-  display:block !important; width:100% !important;
-  height:clamp(190px,52vw,245px) !important;
-  max-height:none !important; flex:0 0 auto !important;
-  object-fit:contain !important; padding:0 !important; margin:0 !important;
-  background:#fff !important;
-}
-#categorySection .horizontal-product-card h3 {
-  min-height:0 !important; margin:7px 2px 4px !important;
-  font-size:13px !important; line-height:1.25 !important;
-  overflow-wrap:anywhere !important;
-}
-#categorySection .horizontal-product-card p,
-#categorySection .horizontal-product-card .product-description,
-#categorySection .horizontal-product-card .cta { display:none !important; }
-#categorySection .horizontal-product-card .product-price {
-  display:flex !important; align-items:center !important; justify-content:center !important;
-  width:100% !important; min-width:0 !important; min-height:32px !important;
-  margin:3px 0 1px !important; padding:3px 4px !important;
-  font-size:16px !important; line-height:1.2 !important; gap:4px !important;
-  border-radius:20px !important;
-}
-#categorySection .horizontal-product-card .product-price del {
-  margin-right:1px !important; font-size:10px !important;
-}
-
-
-
-/* FINAL UPDATE: kattaroq mahsulot rasmi va telefonda 2 ustun */
-@media (max-width: 599px){
-  #categorySection .horizontal-products{
-    display:grid !important;
-    grid-template-columns:repeat(2, minmax(0, 1fr)) !important;
-    column-gap:8px !important;
-    row-gap:12px !important;
-    width:100% !important;
-  }
-  #categorySection .horizontal-product-card{
-    width:100% !important;
-    min-width:0 !important;
-    padding:5px !important;
-  }
-  #categorySection .horizontal-product-card img{
-    width:100% !important;
-    height:260px !important;
-    min-height:260px !important;
-    max-height:none !important;
-    flex:0 0 260px !important;
-    object-fit:contain !important;
-    transform:scale(1.16) !important;
-    transform-origin:center center !important;
-    margin:0 !important;
-  }
-}
-@media (min-width:600px){
-  #categorySection .horizontal-products{
-    display:grid !important;
-    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
-  }
-  #categorySection .horizontal-product-card img{
-    height:280px !important;
-    min-height:280px !important;
-    flex:0 0 280px !important;
-    object-fit:contain !important;
-    transform:scale(1.12) !important;
-  }
-}
 
 </style>
 </head>
@@ -590,68 +488,30 @@ function openCategory(index){
   const categoryEl = document.querySelectorAll('#categories .category')[index];
   const visibleName = categoryEl?.querySelector('span')?.textContent?.trim() || categoryName;
   const norm = s => (s || '').toString().trim().toLowerCase();
-
   const matching = products.filter(p =>
     norm(p.category) === norm(categoryName) ||
     norm(p.category) === norm(visibleName) ||
-    (index === 5 && (
-      !p.category ||
-      norm(p.category) === 'vitaminlar va kollagen' ||
-      norm(p.category) === 'витамины и коллаген'
-    ))
+    (index === 5 && (!p.category || norm(p.category) === 'vitaminlar va kollagen'))
   );
 
-  // Sub-bo‘limni mahsulotning category/subcategory/type maydonidan aniqlaymiz.
-  // Agar bu maydon bo‘lmasa, mahsulot nomi va tavsifidagi so‘zlarga qaraymiz.
-  function productGroup(p){
-    const explicit = norm(p.subcategory || p.group || p.type || p.category);
-    const words = norm((p.name || '') + ' ' + (p.description || '') + ' ' + (p.flavor || ''));
-    if (/(vitamin|витамин|dha|omega|мультивитамин)/i.test(explicit) ||
-        /(vitamin|витамин|dha|omega|мультивитамин)/i.test(words)) return 'vitamins';
-    if (/(collagen|kollagen|коллаген)/i.test(explicit) ||
-        /(collagen|kollagen|коллаген)/i.test(words)) return 'collagen';
-    return 'collagen';
-  }
-
-  function renderProductCards(list){
-    return list.map(p => `
-      <div class="horizontal-product-card" role="button" tabindex="0"
-           onclick="openProduct('${p.id}')"
-           onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProduct('${p.id}')}">
-        <img src="${p.image || ''}" alt="${p.name || ''}">
-        <h3>${p.name || ''}</h3>
-        <div class="product-price">
-          ${p.oldPrice ? `<del>$${p.oldPrice}</del>` : ''}
-          <span>$${p.price ?? 0}</span>
-        </div>
-      </div>`).join('');
-  }
-
-  let productsContent = '';
-  if(index === 5){
-    const collagenProducts = matching.filter(p => productGroup(p) === 'collagen');
-    const vitaminProducts = matching.filter(p => productGroup(p) === 'vitamins');
-
-    productsContent = `
-      <h3 class="product-group-title">🌸 Kollagen</h3>
-      <div class="horizontal-products">
-        ${renderProductCards(collagenProducts) || '<p>Hozircha kollagen mahsuloti yo‘q.</p>'}
+  const cards = matching.map(p => `
+    <div class="horizontal-product-card" role="button" tabindex="0"
+         onclick="openProduct('${p.id}')"
+         onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProduct('${p.id}')}">
+      <img src="${p.image || ''}" alt="${p.name || ''}">
+      <h3>${p.name || ''}</h3>
+      <div class="product-price">
+        ${p.oldPrice ? `<del>$${p.oldPrice}</del>` : ''}
+        <span>$${p.price ?? 0}</span>
       </div>
-      <h3 class="product-group-title">💊 Vitaminlar</h3>
-      <div class="horizontal-products">
-        ${renderProductCards(vitaminProducts) || '<p>Hozircha vitamin mahsuloti yo‘q.</p>'}
-      </div>`;
-  } else {
-    productsContent = `
-      <div class="horizontal-products">
-        ${renderProductCards(matching) || '<p>Bu kategoriyada hozircha mahsulot yo‘q.</p>'}
-      </div>`;
-  }
+    </div>`).join('');
 
   document.getElementById('categorySection').innerHTML = `
     <div class="detail">
       <h2>${visibleName}</h2>
-      ${productsContent}
+      <div class="horizontal-products">
+        ${cards || '<p>Bu kategoriyada hozircha mahsulot yo‘q.</p>'}
+      </div>
       <button class="back" onclick="goBack()">← Orqaga</button>
     </div>`;
   window.scrollTo(0,0);
