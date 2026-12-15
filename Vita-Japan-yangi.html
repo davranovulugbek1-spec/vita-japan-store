@@ -57,82 +57,93 @@ section{margin:0 14px 24px}
 .detail h3{margin-top:0;color:#a20a50}
 .back{border:0;border-radius:20px;background:#bd0759;color:white;padding:10px 16px;font-weight:700;margin-top:12px}
 
-/* Mahsulot katalogi: telefonda 2 ta karta yonma-yon */
+
 .horizontal-products{
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:9px;
+  gap:10px;
   align-items:stretch;
-  width:100%;
   padding:4px 0 12px;
-  overflow:visible;
 }
 .horizontal-product-card{
+  min-width:0;
   display:flex;
   flex-direction:column;
-  width:100%;
-  min-width:0;
-  max-width:100%;
-  min-height:0;
-  margin:0;
-  padding:6px;
+  align-items:stretch;
   overflow:hidden;
   background:#fffafd;
-  border:1px solid #f2d7e3;
-  border-radius:14px;
+  border:1px solid #f0c9da;
+  border-radius:16px;
+  padding:9px;
   box-shadow:0 3px 9px #9a315010;
-  cursor:pointer;
 }
 .horizontal-product-card img{
   display:block;
   width:100%;
-  height:clamp(230px,58vw,270px);
-  max-height:none;
-  flex:0 0 auto;
+  height:112px;
+  max-height:112px;
   object-fit:contain;
+  flex:0 0 112px;
   background:#fff;
-  border-radius:9px;
-  transform:scale(1.9);
-  transform-origin:center center;
+  border-radius:10px;
 }
 .horizontal-product-card h3{
-  min-height:0;
-  margin:8px 2px 5px;
+  min-height:2.5em;
+  margin:8px 0 5px;
   color:#a20a50;
-  font-size:13px;
+  font-size:14px;
   line-height:1.25;
   overflow-wrap:anywhere;
 }
-.horizontal-product-card p,
-.horizontal-product-card .cta{display:none !important;}
+.horizontal-product-card p{
+  overflow-wrap:anywhere;
+  margin:3px 0 5px;
+  font-size:12px;
+  line-height:1.35;
+}
+.horizontal-product-card .product-description{
+  min-height:3.9em;
+}
 .horizontal-product-card .product-price{
   display:flex;
   align-items:center;
   justify-content:center;
-  gap:4px;
   width:100%;
-  min-width:0;
-  min-height:34px;
-  margin:3px 0 1px;
-  padding:4px;
+  min-height:42px;
+  margin:8px 0;
+  padding:5px 8px;
   border:2px solid #e6a9c2;
-  border-radius:22px;
-  background:#fff;
+  border-radius:999px;
   color:#c0005a;
-  font-size:16px;
+  font-size:20px;
   font-weight:850;
-  line-height:1.2;
+  background:#fff;
 }
 .horizontal-product-card .product-price del{
-  margin-right:1px;
+  margin-right:7px;
   color:#999;
-  font-size:10px;
+  font-size:12px;
   font-weight:500;
 }
-@media(min-width:600px){
-  .horizontal-products{grid-template-columns:repeat(2,minmax(0,1fr));}
-  .horizontal-product-card img{height:280px; transform:scale(1.9);}
+.horizontal-product-card .cta{
+  display:block;
+  width:100%;
+  min-height:42px;
+  margin-top:auto;
+  padding:10px 6px;
+  text-align:center;
+  font-size:12px;
+  line-height:1.25;
+  white-space:normal;
+  overflow-wrap:anywhere;
 }
+.product-group-title{
+  margin:18px 0 9px;
+  color:#920b48;
+  font-size:20px;
+  line-height:1.2;
+}
+.product-group-title:first-child{margin-top:0}
 footer{text-align:center;background:#ffedf4;color:#8d5570;padding:23px 12px;border-radius:25px 25px 0 0;margin-top:28px}
 footer a{color:#b20b58;font-weight:700}
 @media(min-width:600px){
@@ -168,6 +179,37 @@ body{background:#fff1f7}
 .product-gallery-thumb.active{border:2px solid #bd0759}
 .product-gallery-thumb img{display:block;width:100%;height:100%;object-fit:contain}
 
+
+
+/* VITA JAPAN: namunadagi kabi katta, gorizontal mahsulot kartalari */
+#categorySection, #categorySection *{box-sizing:border-box}
+#categorySection .detail{width:100%!important;max-width:100%!important;padding:14px!important;overflow:hidden!important;border-radius:24px!important}
+#categorySection .detail>h2{font-size:25px;line-height:1.2;margin:4px 0 18px;color:#171019}
+#categorySection .horizontal-products{display:flex!important;flex-direction:column!important;gap:18px!important;width:100%!important;padding:0!important}
+#categorySection .horizontal-product-card{display:grid!important;grid-template-columns:minmax(0,43%) minmax(0,57%)!important;align-items:center!important;gap:12px!important;width:100%!important;min-width:0!important;margin:0!important;padding:14px!important;overflow:hidden!important;border:2px solid #f0c5d8!important;border-radius:26px!important;background-color:#fffafd!important;cursor:pointer}
+#categorySection .horizontal-product-card img{display:block!important;width:100%!important;height:210px!important;min-height:210px!important;max-height:210px!important;object-fit:contain!important;padding:0!important;margin:0!important;border-radius:14px!important;background:#fff!important;transform:none!important}
+#categorySection .horizontal-product-card .product-info{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-width:0;gap:10px}
+#categorySection .horizontal-product-card h3{min-height:0!important;margin:0!important;color:#b20b58!important;font-size:clamp(17px,4.1vw,24px)!important;line-height:1.2!important;overflow-wrap:anywhere!important}
+#categorySection .horizontal-product-card .product-quantity{display:inline-block;margin:0!important;padding:7px 12px;border-radius:22px;background:#fdeaf2;color:#30242d;font-size:14px;line-height:1.25}
+#categorySection .horizontal-product-card .product-price{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:8px!important;width:auto!important;min-height:0!important;margin:0!important;padding:7px 15px!important;border:2px solid #edb5cd!important;border-radius:30px!important;background:#fff1f7!important;color:#bd0759!important;font-size:26px!important;line-height:1.1!important;font-weight:900!important}
+#categorySection .horizontal-product-card .product-price del{margin:0!important;color:#999!important;font-size:16px!important}
+#categorySection .horizontal-product-card .cta{display:block!important;width:100%!important;min-height:48px!important;margin:2px 0 0!important;padding:12px 9px!important;border-radius:28px!important;background:#bd0759!important;color:#fff!important;text-align:center!important;font-size:15px!important;line-height:1.2!important;font-weight:800!important;white-space:normal!important}
+#categorySection .horizontal-product-card p:not(.product-quantity){display:none!important}
+#categorySection .product-group-title{display:none!important}
+@media(max-width:420px){
+ #categorySection .detail{padding:10px!important}
+ #categorySection .horizontal-product-card{grid-template-columns:minmax(0,42%) minmax(0,58%)!important;gap:9px!important;padding:10px!important;border-radius:22px!important}
+ #categorySection .horizontal-product-card img{height:185px!important;min-height:185px!important;max-height:185px!important}
+ #categorySection .horizontal-product-card .product-info{gap:8px}
+ #categorySection .horizontal-product-card h3{font-size:17px!important}
+ #categorySection .horizontal-product-card .product-quantity{font-size:13px;padding:6px 9px}
+ #categorySection .horizontal-product-card .product-price{font-size:23px!important;padding:6px 12px!important}
+ #categorySection .horizontal-product-card .cta{font-size:13px!important;min-height:43px!important}
+}
+@media(min-width:600px){
+ #categorySection .horizontal-product-card{grid-template-columns:minmax(0,42%) minmax(0,58%)!important}
+ #categorySection .horizontal-product-card img{height:270px!important;min-height:270px!important;max-height:270px!important}
+}
 </style>
 </head>
 <body>
@@ -488,30 +530,64 @@ function openCategory(index){
   const categoryEl = document.querySelectorAll('#categories .category')[index];
   const visibleName = categoryEl?.querySelector('span')?.textContent?.trim() || categoryName;
   const norm = s => (s || '').toString().trim().toLowerCase();
+
   const matching = products.filter(p =>
     norm(p.category) === norm(categoryName) ||
     norm(p.category) === norm(visibleName) ||
-    (index === 5 && (!p.category || norm(p.category) === 'vitaminlar va kollagen'))
+    (index === 5 && (
+      !p.category ||
+      norm(p.category) === 'vitaminlar va kollagen' ||
+      norm(p.category) === 'витамины и коллаген'
+    ))
   );
 
-  const cards = matching.map(p => `
-    <div class="horizontal-product-card" role="button" tabindex="0"
-         onclick="openProduct('${p.id}')"
-         onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProduct('${p.id}')}">
-      <img src="${p.image || ''}" alt="${p.name || ''}">
-      <h3>${p.name || ''}</h3>
-      <div class="product-price">
-        ${p.oldPrice ? `<del>$${p.oldPrice}</del>` : ''}
-        <span>$${p.price ?? 0}</span>
-      </div>
-    </div>`).join('');
+  // Sub-bo‘limni mahsulotning category/subcategory/type maydonidan aniqlaymiz.
+  // Agar bu maydon bo‘lmasa, mahsulot nomi va tavsifidagi so‘zlarga qaraymiz.
+  function productGroup(p){
+    const explicit = norm(p.subcategory || p.group || p.type || p.category);
+    const words = norm((p.name || '') + ' ' + (p.description || '') + ' ' + (p.flavor || ''));
+    if (/(vitamin|витамин|dha|omega|мультивитамин)/i.test(explicit) ||
+        /(vitamin|витамин|dha|omega|мультивитамин)/i.test(words)) return 'vitamins';
+    if (/(collagen|kollagen|коллаген)/i.test(explicit) ||
+        /(collagen|kollagen|коллаген)/i.test(words)) return 'collagen';
+    return 'collagen';
+  }
+
+  function renderProductCards(list){
+    return list.map(p => `
+      <div class="horizontal-product-card" role="button" tabindex="0"
+           onclick="openProduct('${p.id}')"
+           onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProduct('${p.id}')}" >
+        <img src="${p.image || ''}" alt="${p.name || ''}">
+        <div class="product-info">
+          <h3>${p.name || ''}</h3>
+          ${p.quantity ? `<p class="product-quantity">${p.quantity}</p>` : ''}
+          <div class="product-price">
+            ${p.oldPrice ? `<del>$${p.oldPrice}</del>` : ''}
+            <span>$${p.price ?? 0}</span>
+          </div>
+          <span class="cta">Mahsulotni ko‘rish →</span>
+        </div>
+      </div>`).join('');
+  }
+
+  let productsContent = '';
+  if(index === 5){
+    productsContent = `
+      <div class="horizontal-products">
+        ${renderProductCards(matching) || '<p>Hozircha mahsulot yo‘q.</p>'}
+      </div>`;
+  } else {
+    productsContent = `
+      <div class="horizontal-products">
+        ${renderProductCards(matching) || '<p>Bu kategoriyada hozircha mahsulot yo‘q.</p>'}
+      </div>`;
+  }
 
   document.getElementById('categorySection').innerHTML = `
     <div class="detail">
       <h2>${visibleName}</h2>
-      <div class="horizontal-products">
-        ${cards || '<p>Bu kategoriyada hozircha mahsulot yo‘q.</p>'}
-      </div>
+      ${productsContent}
       <button class="back" onclick="goBack()">← Orqaga</button>
     </div>`;
   window.scrollTo(0,0);
