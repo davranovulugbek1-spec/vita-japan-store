@@ -180,46 +180,79 @@ body{background:#fff1f7}
 .product-gallery-thumb img{display:block;width:100%;height:100%;object-fit:contain}
 
 
-/* Ixcham mahsulot kartalari: telefonda 2 ta yonma-yon, katta rasm */
-.horizontal-products{
+/* FINAL: telefon ekranida aniq 2 ustunli ixcham mahsulot kartalari */
+#categorySection,
+#categorySection .detail{
+  width:100% !important;
+  max-width:100% !important;
+  min-width:0 !important;
+}
+#categorySection .detail{
+  padding:10px !important;
+  overflow:hidden !important;
+}
+#categorySection .horizontal-products{
   display:grid !important;
-  width:100%;
-  min-width:0;
   grid-template-columns:repeat(2,minmax(0,1fr)) !important;
-  gap:9px;
-  align-items:start;
+  width:100% !important;
+  max-width:100% !important;
+  min-width:0 !important;
+  gap:8px !important;
+  padding:4px 0 12px !important;
+  overflow:visible !important;
 }
-.horizontal-product-card{
-  width:100%;
-  min-width:0;
-  padding:7px;
-  border-radius:14px;
-  cursor:pointer;
+#categorySection .horizontal-product-card{
+  display:flex !important;
+  flex-direction:column !important;
+  width:100% !important;
+  max-width:100% !important;
+  min-width:0 !important;
+  padding:6px !important;
+  margin:0 !important;
+  overflow:hidden !important;
+  border-radius:12px !important;
 }
-.horizontal-product-card img{
-  width:100%;
-  height:clamp(135px, 39vw, 190px);
-  max-height:none;
-  flex:0 0 auto;
-  object-fit:contain;
-  background:#fff;
+#categorySection .horizontal-product-card img{
+  display:block !important;
+  width:100% !important;
+  height:clamp(155px,44vw,205px) !important;
+  max-height:none !important;
+  flex:0 0 auto !important;
+  object-fit:contain !important;
+  padding:0 !important;
+  margin:0 !important;
+  background:#fff !important;
 }
-.horizontal-product-card h3{
-  min-height:0;
-  margin:8px 1px 5px;
-  font-size:14px;
-  line-height:1.25;
-  overflow-wrap:anywhere;
+#categorySection .horizontal-product-card h3{
+  min-height:0 !important;
+  margin:7px 1px 4px !important;
+  font-size:13px !important;
+  line-height:1.25 !important;
+  overflow-wrap:anywhere !important;
 }
-.horizontal-product-card .product-price{
-  min-height:34px;
-  margin:4px 0 2px;
-  padding:3px 5px;
-  font-size:17px;
-  gap:5px;
+/* Katalog kartasida faqat nom va narx ko‘rinadi */
+#categorySection .horizontal-product-card p,
+#categorySection .horizontal-product-card .product-description,
+#categorySection .horizontal-product-card .cta{
+  display:none !important;
 }
-.horizontal-product-card .product-price del{font-size:11px;margin-right:2px}
-
+#categorySection .horizontal-product-card .product-price{
+  display:flex !important;
+  justify-content:center !important;
+  align-items:center !important;
+  width:100% !important;
+  min-height:32px !important;
+  margin:3px 0 1px !important;
+  padding:3px 4px !important;
+  font-size:16px !important;
+  line-height:1.2 !important;
+  gap:4px !important;
+  border-radius:20px !important;
+}
+#categorySection .horizontal-product-card .product-price del{
+  font-size:10px !important;
+  margin-right:1px !important;
+}
 </style>
 </head>
 <body>
