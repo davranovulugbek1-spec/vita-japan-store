@@ -179,6 +179,47 @@ body{background:#fff1f7}
 .product-gallery-thumb.active{border:2px solid #bd0759}
 .product-gallery-thumb img{display:block;width:100%;height:100%;object-fit:contain}
 
+
+/* Ixcham mahsulot kartalari: telefonda 2 ta yonma-yon, katta rasm */
+.horizontal-products{
+  display:grid !important;
+  width:100%;
+  min-width:0;
+  grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  gap:9px;
+  align-items:start;
+}
+.horizontal-product-card{
+  width:100%;
+  min-width:0;
+  padding:7px;
+  border-radius:14px;
+  cursor:pointer;
+}
+.horizontal-product-card img{
+  width:100%;
+  height:clamp(135px, 39vw, 190px);
+  max-height:none;
+  flex:0 0 auto;
+  object-fit:contain;
+  background:#fff;
+}
+.horizontal-product-card h3{
+  min-height:0;
+  margin:8px 1px 5px;
+  font-size:14px;
+  line-height:1.25;
+  overflow-wrap:anywhere;
+}
+.horizontal-product-card .product-price{
+  min-height:34px;
+  margin:4px 0 2px;
+  padding:3px 5px;
+  font-size:17px;
+  gap:5px;
+}
+.horizontal-product-card .product-price del{font-size:11px;margin-right:2px}
+
 </style>
 </head>
 <body>
@@ -414,8 +455,10 @@ function openProduct(id){
       ${galleryImages.length > 1 ? `<div class="product-gallery-thumbs">${thumbnails}</div>` : ''}
     </div>
     <h2>${p.name}</h2>
-    <p>${p.description}</p>
-    <p>Eski narxi: <del>$${p.oldPrice}</del></p>
+    ${p.quantity ? `<p><b>Miqdori:</b> ${p.quantity}</p>` : ''}
+    ${p.flavor ? `<p><b>Ta’mi:</b> ${p.flavor}</p>` : ''}
+    ${p.description ? `<p>${p.description}</p>` : ''}
+    ${p.oldPrice ? `<p>Eski narxi: <del>$${p.oldPrice}</del></p>` : ''}
     <h2 style="color:#c0005a;">$${p.price}</h2>
     <button class="cta" onclick="addToCart('${p.id}')">🛒 Savatchaga qo‘shish</button>
     <br><br>
@@ -524,16 +567,13 @@ function openCategory(index){
 
   function renderProductCards(list){
     return list.map(p => `
-      <div class="horizontal-product-card">
+      <div class="horizontal-product-card" role="button" tabindex="0" onclick="openProduct('${p.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProduct('${p.id}')}" aria-label="${p.name || 'Mahsulot'}">
         <img src="${p.image || ''}" alt="${p.name || ''}">
         <h3>${p.name || ''}</h3>
-        ${p.quantity ? `<p><b>${p.quantity}</b></p>` : ''}
-        ${(p.flavor || p.description) ? `<p class="product-description">${p.flavor || p.description || ''}</p>` : ''}
         <div class="product-price">
           ${p.oldPrice ? `<del>$${p.oldPrice}</del>` : ''}
           <span>$${p.price ?? 0}</span>
         </div>
-        <button class="cta" onclick="openProduct('${p.id}')">Mahsulotni ko‘rish →</button>
       </div>`).join('');
   }
 
